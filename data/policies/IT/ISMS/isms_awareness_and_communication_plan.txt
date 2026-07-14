@@ -1,0 +1,32 @@
+# SYNTHETIC PLACEHOLDER DOCUMENT — illustrative content only.
+# Stands in for: IT/ISMS/V2Solutions_CQ_ISMS_Awareness_and_Communication_Plan_04_02_2026.pdf
+# Do not treat any figure, date, or clause below as a real company policy.
+
+## Mandatory Training
+
+All employees must complete mandatory information security awareness training within
+fifteen (15) days of joining and must repeat the training annually thereafter. The
+training covers phishing recognition, password hygiene, data classification, incident
+reporting, and acceptable use of company assets. Completion status is tracked in the
+Learning Management System and reported to HR monthly.
+
+## Phishing Simulation
+
+Phishing simulation exercises are conducted at least twice per year across all business
+units. Employees who fail a simulation are required to complete a short remedial module
+within seven days. Repeated failures (three or more in a rolling twelve months) are
+escalated to the employee's manager and the ISMS Manager.
+
+## Consequences of Non-Completion
+
+Failure to complete mandatory security awareness training within the specified window may
+result in temporary suspension of system access until the training is completed. HR and
+IT jointly track overdue training and send escalation reminders at seven, fourteen, and
+twenty-one days overdue.
+
+## Communication Channels
+
+Security bulletins, policy updates, and incident advisories are communicated through the
+ISMS SharePoint site, the monthly IT newsletter, and, for urgent matters, a direct email
+broadcast from the ISMS Manager. Employees are expected to read and act on urgent security
+advisories within one business day.

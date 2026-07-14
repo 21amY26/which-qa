@@ -1,0 +1,50 @@
+# SYNTHETIC PLACEHOLDER DOCUMENT — illustrative content only.
+# Stands in for: IT/ISMS/V2Solutions_CQ_Corporate_Information_Security_Policy_04_02_2026.pdf
+# Do not treat any figure, date, or clause below as a real company policy.
+
+## Purpose and Scope
+
+This Corporate Information Security Policy establishes the baseline controls that protect
+the confidentiality, integrity, and availability of V2 Solutions and client information
+across all offices, remote work locations, and third-party engagements. It applies to all
+employees, contractors, and vendors with access to company or client systems.
+
+## Access Control
+
+All employees must protect the confidentiality, integrity, and availability of company and
+client data at all times. Passwords must be at least twelve (12) characters, include a mix
+of upper case, lower case, numeric, and special characters, and must be changed every ninety
+(90) days. Multi-factor authentication (MFA) is mandatory for VPN access, cloud
+administrator accounts, and any system holding Confidential or Restricted data. Sharing of
+credentials between individuals, including between manager and reportee, is strictly
+prohibited under any circumstance.
+
+Access is granted on a least-privilege, need-to-know basis. Access rights are reviewed
+quarterly by system owners, and any access unused for ninety consecutive days is
+automatically suspended pending manager re-justification.
+
+## Acceptable Use
+
+Company IT assets must be used primarily for business purposes. Installation of unapproved
+or unlicensed software is prohibited. Employees may not connect personal storage devices to
+company laptops without prior written approval from the IT Service Desk. Use of company
+email for personal business ventures is prohibited.
+
+## Remote Work Security
+
+Employees working remotely must connect to company systems only via the approved VPN
+client, must not use public, unsecured Wi-Fi for accessing Confidential or Restricted
+data, and must ensure their home network router uses WPA2 or stronger encryption.
+
+## Third-Party and Vendor Access
+
+Vendors requiring access to company systems must sign a Non-Disclosure Agreement and an
+Information Security Addendum before provisioning begins. Vendor access is time-boxed to
+the duration of the engagement and is revoked automatically on contract end date unless
+explicitly extended by the engagement owner.
+
+## Policy Review
+
+This policy is reviewed annually by the ISMS Manager and approved by the CIO. Material
+changes are communicated to all staff within fifteen days of approval via the ISMS
+SharePoint site and a mandatory acknowledgment task in the HRMS.

@@ -1,0 +1,40 @@
+# SYNTHETIC PLACEHOLDER DOCUMENT — illustrative content only.
+# Stands in for: IT/ISMS/V2Solutions_CQ_Information_Security_Risk_Management_Standard_04_02_2026.pdf
+# Do not treat any figure, date, or clause below as a real company policy.
+
+## Risk Assessment Cadence
+
+Information security risks across all business units are formally assessed on a quarterly
+basis by the ISMS team in coordination with system and process owners. Ad hoc risk
+assessments are triggered by major system changes, new vendor onboarding, or a reported
+security incident.
+
+## Risk Rating and Treatment
+
+Each identified risk is rated Low, Medium, High, or Critical based on likelihood and
+impact using the standard 5x5 risk matrix. Residual risks rated High or Critical must have
+an approved treatment plan agreed within thirty (30) days of identification, with a
+named risk owner and a target closure date. Risks rated Critical require weekly status
+reporting to the Information Security Steering Committee until closed.
+
+## Incident Response
+
+Any suspected or confirmed information security incident, including data leakage,
+malware infection, unauthorized access, or lost device, must be reported to the ISMS
+team via the ISMS portal within twenty-four (24) hours of discovery. The ISMS team
+triages the incident within four working hours and initiates the incident response
+runbook appropriate to the incident category. A post-incident review is conducted within
+ten business days of closure and findings are logged in the risk register.
+
+## Business Continuity
+
+Critical systems identified in the Business Impact Analysis must have a documented
+recovery time objective (RTO) of no more than eight hours and a recovery point objective
+(RPO) of no more than four hours. Disaster recovery drills for critical systems are
+conducted at least once per year.
+
+## Third-Party Risk
+
+New vendors handling Confidential or Restricted data must complete a security
+questionnaire and, for high-risk engagements, an on-site or remote security assessment
+before go-live. Vendor risk ratings are reassessed annually.

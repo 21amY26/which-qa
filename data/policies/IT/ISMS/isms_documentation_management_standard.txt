@@ -1,0 +1,28 @@
+# SYNTHETIC PLACEHOLDER DOCUMENT — illustrative content only.
+# Stands in for: IT/ISMS/V2Solutions_CQ_ISMS_Documentation_Management_Standard_04_02_2026.pdf
+# Do not treat any figure, date, or clause below as a real company policy.
+
+## Document Control
+
+All ISMS policies, standards, and procedures are version-controlled in SharePoint under the
+IT/ISMS library. Every document carries a version number, an owner, an approval date, and a
+scheduled review date not exceeding twelve months from the last approval.
+
+## Superseding and Retention
+
+When a document is revised, the prior version is marked "Superseded" and moved to the
+archive folder; superseded versions are retained for three (3) years for audit purposes
+before secure disposal. Only the ISMS Manager or a delegated approver may publish an
+approved version to the live library.
+
+## Change Control
+
+Proposed changes to any ISMS document must be routed through the ISMS Manager for impact
+review before publication. Material changes affecting access control, classification, or
+incident response require sign-off from the Information Security Steering Committee.
+
+## Distribution
+
+Published ISMS documents are distributed to all impacted staff via a mandatory
+acknowledgment task in the HRMS, with completion tracked and escalated to managers after
+fifteen days of non-acknowledgment.

@@ -1,0 +1,42 @@
+# SYNTHETIC PLACEHOLDER DOCUMENT — illustrative content only.
+# Stands in for: IT/ISMS/V2Solutions_CQ_Information_Security_Classification_Standard_04_02_2026.pdf
+# Do not treat any figure, date, or clause below as a real company policy.
+
+## Data Classification Levels
+
+Information at V2 Solutions is classified into four levels: Public, Internal, Confidential,
+and Restricted. Public information may be freely shared outside the company, such as
+published marketing material. Internal information is intended for employees only, such as
+internal process documents. Confidential information includes client deliverables,
+commercial terms, and unpublished financial results, and must be shared only with
+individuals who have a specific business need. Restricted information includes personal
+data of employees or clients, security credentials, and legal matters, and requires
+explicit approval from the data owner before any sharing.
+
+## Handling Requirements
+
+Confidential and Restricted data must not be stored on personal devices or personal cloud
+accounts under any circumstance. Restricted data must be encrypted both at rest and in
+transit using company-approved encryption standards (AES-256 or equivalent), and access
+must be granted strictly on a need-to-know basis with logging enabled. Confidential
+documents shared externally must use the corporate secure file-transfer tool and must be
+watermarked with the recipient's name.
+
+## Labeling
+
+All documents containing Confidential or Restricted information must carry a visible
+classification label in the header or footer of the document. Emails containing Restricted
+attachments must include the tag "[RESTRICTED]" in the subject line.
+
+## Retention and Disposal
+
+Classified documents are retained according to the record retention schedule maintained by
+the ISMS Manager. Restricted data that has reached the end of its retention period must be
+securely destroyed using an approved wiping or shredding method, and destruction must be
+logged in the ISMS asset register.
+
+## Roles and Responsibilities
+
+Data owners are accountable for correctly classifying the information they create. The
+ISMS Manager audits a sample of documents each quarter to verify classification accuracy
+and reports findings to the Information Security Steering Committee.

@@ -1,0 +1,119 @@
+# SYNTHETIC PLACEHOLDER DOCUMENT — illustrative content only.
+# Stands in for: HR/V2Solutions_HR_Global_Employee_Handbook_Ver2.0_HR_5_2026_05_04.pdf
+# Do not treat any figure, date, or clause below as a real company policy.
+
+## Section: Company Overview
+
+V2 Solutions is organized into five core functions: Delivery, Human Resources, Finance,
+Information Technology, and the Project Management Office (PMO). This employee handbook
+is the single reference for company-wide policy across four internal parts: Company
+Overview, HR Policy Handbook, IT Policy Handbook (summary), and Asset Management. Every
+employee must read and digitally acknowledge the handbook within thirty days of joining
+and must re-acknowledge it annually through the HRMS portal during the March policy
+refresh cycle.
+
+The handbook applies to all full-time, part-time, and contract staff engaged directly by
+V2 Solutions, unless a specific clause states otherwise. Where local labor law in a
+particular country provides a more favorable entitlement than this handbook, the local
+law prevails and HR will publish a country-specific addendum.
+
+## Section: HR Policy Handbook — Leave
+
+Maternity Leave: Eligible female employees are entitled to twenty-six (26) weeks of paid
+maternity leave in line with the Maternity Benefit Act. Of these, up to eight weeks may be
+taken before the expected delivery date and the remaining weeks after delivery. Employees
+must submit a medical certificate and a leave application at least six weeks before the
+expected date of delivery. Extension of unpaid leave beyond twenty-six weeks may be
+granted at management discretion for medical complications, up to a further eight weeks.
+
+Paternity Leave: Eligible male employees may take five (5) working days of paid paternity
+leave within three months of the child's birth or legal adoption. Paternity leave does not
+deduct from the annual privilege leave balance. Approval from the reporting manager is
+required at least two weeks in advance where the birth date is known.
+
+Annual Privilege Leave (PL): Full-time employees accrue eighteen (18) days of privilege
+leave per calendar year, credited at 1.5 days per completed month of service. Leave must
+be applied through the HRMS portal at least three working days before the intended start
+date and approved by the reporting manager. A maximum of thirty (30) days of unused PL may
+be carried forward into the next calendar year; any balance above that cap lapses on
+December 31st unless local law requires encashment.
+
+Sick Leave: Employees are entitled to twelve (12) days of paid sick leave per calendar
+year. Sick leave exceeding three consecutive days requires a certificate from a registered
+medical practitioner. Unused sick leave does not carry forward and is not encashed on
+separation.
+
+Casual Leave: Employees receive seven (7) days of casual leave per calendar year intended
+for short-notice personal matters. Casual leave cannot be combined with more than two days
+of privilege leave in a single request without VP-level approval.
+
+Bereavement Leave: Employees may take up to five (5) days of paid bereavement leave for
+the death of an immediate family member (spouse, child, parent, or sibling), and up to two
+days for an extended family member, subject to manager approval.
+
+## Section: HR Policy Handbook — Onboarding
+
+New Hire Onboarding: On day one, new employees complete identity verification, receive a
+laptop and access credentials, and attend a mandatory orientation session covering the
+code of conduct and information security awareness. The HR buddy program assigns a peer
+mentor for the first thirty days. Background verification must be completed within forty
+five days of the joining date; continued employment is contingent on a satisfactory
+result.
+
+Probation: All new hires serve a probation period of six months from the date of joining.
+Confirmation is subject to a satisfactory performance review conducted by the reporting
+manager in the fifth month of probation. Probation may be extended by up to three months
+in cases of borderline performance, with written justification recorded in the HRMS.
+
+## Section: HR Policy Handbook — Offboarding
+
+Resignation and Offboarding: Employees must submit a written resignation with a minimum
+notice period of thirty (30) calendar days, unless a longer period is specified in the
+individual employment contract (commonly sixty or ninety days for senior roles). Exit
+clearance requires return of all company assets, revocation of system access on the last
+working day, and completion of the knowledge-transfer checklist countersigned by the
+reporting manager. Full and final settlement is processed within forty-five days of the
+last working day.
+
+Notice Period Buyout: An employee may request to buy out the unserved portion of the
+notice period, subject to business approval, at a rate equal to the employee's per-day
+basic salary multiplied by the number of unserved days.
+
+## Section: HR Policy Handbook — Performance
+
+Performance Management: Formal performance reviews are conducted twice a year, in April
+and October. Individual goals are set in the HRMS at the start of each half-year cycle
+and must be aligned to the employee's project or functional objectives. Ratings range from
+Outstanding, Exceeds Expectations, Meets Expectations, to Below Expectations. Employees
+rated Below Expectations are placed on a Performance Improvement Plan (PIP) lasting sixty
+to ninety days, with a documented mid-point review.
+
+Promotions and Increments: Promotion cycles align with the October review. Increments, if
+any, are communicated individually and are not published or discussed in any group forum.
+
+## Section: HR Policy Handbook — Travel
+
+Business Travel Policy: Domestic travel requires manager approval through the travel
+portal at least three business days in advance; international travel requires approval at
+least ten business days in advance along with a valid visa and travel insurance. Economy
+class is the default fare class for flights under six hours; business class may be
+approved for flights exceeding six hours for Director-level and above. Per diem for
+domestic travel is INR 1,500 per day covering meals and incidentals; international per
+diem varies by country band and is published separately by Finance. Hotel bookings must
+use the preferred corporate rate list maintained by the Admin team.
+
+## Section: IT Policy Handbook (summary)
+
+This section summarizes IT usage expectations for all staff; the authoritative detail is
+maintained separately under the IT ISMS documentation. Employees must not install
+unlicensed software, must lock workstations when unattended, and must report any lost or
+stolen device to the IT Service Desk within one hour of discovery. Use of personal cloud
+storage for company data is prohibited.
+
+## Section: Asset Management
+
+Asset Issuance and Return: IT assets (laptop, monitor, mobile device) are issued against
+an asset acknowledgment form and must be returned in working condition at the time of
+transfer, internal movement, or exit. Loss of a company asset due to negligence may result
+in a deduction from the final settlement equal to the depreciated value of the asset as
+recorded in the asset register.

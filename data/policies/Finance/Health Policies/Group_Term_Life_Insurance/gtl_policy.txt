@@ -1,0 +1,41 @@
+# SYNTHETIC PLACEHOLDER DOCUMENT — illustrative content only.
+# Stands in for: Finance/Health Policies/Group_Term_Life_Insurance/V2TV_GTL_Policy_2025_07_22_to_2025_08_12.pdf
+# Do not treat any figure, date, or clause below as a real insurance policy.
+
+## Coverage Overview
+
+Group Term Life (GTL) insurance covers all permanent employees for a life sum insured
+equal to three (3) times annual basic salary, subject to a maximum cover of INR 50,00,000
+per employee. Coverage is effective from the date of joining and ceases on the last working
+day, subject to any conversion option offered by the insurer.
+
+## Nominee and Benefit Payment
+
+The nominee registered by the employee in the HRMS receives the death benefit in the event
+of the insured employee's death during the policy period, from any cause (natural or
+accidental), unless specifically excluded. Employees must register or update their nominee
+details within thirty days of joining or of any change in family status (marriage,
+childbirth, divorce). No maturity benefit is payable under this policy since it is a pure
+term cover with no survival or investment component.
+
+## Accelerated Benefit for Terminal Illness
+
+Where offered by the insurer, an accelerated benefit of up to 50% of the sum insured may be
+paid to the employee directly upon diagnosis of a terminal illness with a life expectancy
+of less than six months, certified by a specialist; the remaining balance is paid to the
+nominee upon death.
+
+## Claim Process
+
+In the event of an employee's death, the nominee or the employee's family must notify the
+HR team as soon as possible and submit the death certificate, a copy of the nominee's
+identity proof, and the claim form provided by HR. HR coordinates with the insurer, and
+claims are typically settled within thirty to forty-five days of complete documentation
+being submitted.
+
+## Portability on Separation
+
+GTL cover ceases on the employee's last working day. Employees separating from the company
+may be offered a portability or individual conversion option directly with the insurer at
+prevailing market rates, subject to insurer terms; this is not administered by V2
+Solutions.

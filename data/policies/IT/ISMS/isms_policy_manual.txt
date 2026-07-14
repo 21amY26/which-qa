@@ -1,0 +1,36 @@
+# SYNTHETIC PLACEHOLDER DOCUMENT — illustrative content only.
+# Stands in for: IT/ISMS/V2Solutions_CQ_ISMS_Policy_Manual_04-03-2026.pdf
+# Do not treat any figure, date, or clause below as a real company policy.
+
+## Scope of the ISMS
+
+The Information Security Management System (ISMS) scope covers all V2 Solutions offices,
+remote workers, and any third party handling client data on the company's behalf. The ISMS
+is modeled on ISO/IEC 27001 control objectives, adapted to the company's size and risk
+profile.
+
+## Acceptable Use of IT Assets
+
+Acceptable use of IT assets forbids installation of unapproved software, use of
+unauthorized cloud storage for company data, and disabling of endpoint security agents
+(antivirus, disk encryption, patch management) under any circumstance. Employees found in
+violation are subject to disciplinary action up to and including termination.
+
+## Lost or Stolen Devices
+
+Lost or stolen devices must be reported immediately, and in any case within one hour of
+discovery, to the IT Service Desk and the ISMS team. The device is remotely locked and, if
+supported, wiped within four hours of the report to protect any Confidential or Restricted
+data stored locally.
+
+## Physical Security
+
+Access to server rooms and network closets is restricted to authorized IT personnel using
+badge access with logging. Visitors to any office must be escorted at all times in areas
+where Confidential or Restricted information is displayed or discussed.
+
+## Governance
+
+The Information Security Steering Committee, chaired by the CIO, meets quarterly to review
+ISMS performance, open risks, and audit findings, and to approve material policy changes
+recommended by the ISMS Manager.

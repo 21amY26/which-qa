@@ -1,0 +1,36 @@
+# SYNTHETIC PLACEHOLDER DOCUMENT — illustrative content only.
+# Stands in for: Finance/Health Policies/Aditya Birla Health Insurance (Group Mediclaim)/Volo_Portal_Manual + Mobile App Slide deck.
+# Do not treat any figure, date, or clause below as a real process document.
+
+## Cashless Claim Process
+
+For a planned (non-emergency) hospitalization, the employee or dependent must obtain
+pre-authorization through the Volo member portal or the hospital's TPA desk at least
+forty-eight (48) hours before the planned admission date. The pre-authorization request
+must include the treating doctor's estimate and diagnosis. For emergency admissions,
+pre-authorization can be initiated within twenty-four hours of admission.
+
+## Reimbursement Claim Process
+
+For reimbursement claims (non-network hospital or missed pre-authorization), the employee
+must submit the discharge summary, original itemized bills, payment receipts, and relevant
+investigation reports within thirty (30) days of discharge through the Volo mobile app or
+web portal. Incomplete submissions are returned with a deficiency notice, and the employee
+has fifteen additional days to resubmit before the claim is closed as withdrawn.
+
+## Tracking Claim Status
+
+Claim status can be tracked at any time under the "My Claims" section of the Volo portal or
+mobile app, which shows stages: Submitted, Under Review, Query Raised, Approved, or
+Settled. Query responses should be submitted within seven days to avoid claim closure.
+
+## Support Channels
+
+For assistance, employees can contact the Volo helpdesk via the in-app chat, the toll-free
+number listed on the portal home screen, or escalate to the Finance benefits team if a
+claim remains unresolved for more than fifteen business days after submission.
+
+## Network Hospital Lookup
+
+The list of network hospitals eligible for cashless treatment is searchable within the
+Volo portal by city, pin code, or hospital name, and is refreshed monthly.
