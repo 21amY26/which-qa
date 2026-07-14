@@ -1,0 +1,59 @@
+# Locked to SharePoint tree (see Knowledge Path QA plan).
+# Non-text assets (.mp4, .xspf) are out of scope for extractive QA.
+
+scopes:
+  hr_handbook:
+    path_prefixes:
+      - "HR/"
+    filename_contains:
+      - "Employee_Handbook"
+      - "HR_Global_Employee_Handbook"
+    # Optional post-retrieve section filter (phase 1b):
+    # section_hints: ["Company Overview", "HR Policy Handbook", "IT Policy Handbook", "Asset Management"]
+
+  it_isms:
+    path_prefixes:
+      - "IT/ISMS/"
+
+  finance_accident:
+    path_prefixes:
+      - "Finance/Health Policies/Accident policy/"
+
+  finance_mediclaim:
+    path_prefixes:
+      - "Finance/Health Policies/Aditya Birla Health Insurance"
+
+  finance_gtl:
+    path_prefixes:
+      - "Finance/Health Policies/Group_Term_Life_Insurance/"
+
+  finance_health_all:
+    path_prefixes:
+      - "Finance/Health Policies/"
+
+intent_scopes:
+  leave_policy: [hr_handbook]
+  onboarding: [hr_handbook]
+  offboarding: [hr_handbook]
+  handbook_query: [hr_handbook]
+  performance_policy: [hr_handbook]
+  travel_policy: [hr_handbook]
+  security_policy: [it_isms]
+  insurance_policy: [finance_health_all]
+  claim_process: [finance_health_all]
+  reimbursement_policy: []   # fail-closed — no dedicated folder yet
+  project_policy: []         # fail-closed — PMO empty
+
+# When insurance_type slot is known, narrow finance_health_all:
+insurance_type_scope_map:
+  accident: finance_accident
+  gpa: finance_accident
+  group personal accident: finance_accident
+  mediclaim: finance_mediclaim
+  health: finance_mediclaim
+  group mediclaim: finance_mediclaim
+  aditya birla: finance_mediclaim
+  gtl: finance_gtl
+  group term: finance_gtl
+  group term life: finance_gtl
+  term life: finance_gtl

@@ -1,0 +1,1740 @@
+{
+  "metrics": {
+    "n_queries": 26,
+    "overall_pass_rate": 0.7308,
+    "intent_accuracy": 0.8077,
+    "route_accuracy": 0.8462,
+    "scope_correctness": 0.7727,
+    "retrieval_keyword_hit_rate": 1.0,
+    "qa_answer_keyword_hit_rate": 0.7692,
+    "latency_ms": {
+      "classify_ms": {
+        "mean": 16.87,
+        "p50": 15.31,
+        "p95": 18.28,
+        "n": 26
+      },
+      "retrieve_ms": {
+        "mean": 327.69,
+        "p50": 20.25,
+        "p95": 24.05,
+        "n": 26
+      },
+      "rerank_ms": {
+        "mean": 69.82,
+        "p50": 70.68,
+        "p95": 149.49,
+        "n": 26
+      },
+      "qa_ms": {
+        "mean": 92.35,
+        "p50": 116.79,
+        "p95": 217.7,
+        "n": 26
+      },
+      "total_ms": {
+        "mean": 865.68,
+        "p50": 224.77,
+        "p95": 373.58,
+        "n": 26
+      }
+    },
+    "by_category": {
+      "HR": {
+        "n": 10,
+        "pass_rate": 0.7,
+        "intent_accuracy": 0.9,
+        "route_accuracy": 0.9
+      },
+      "IT": {
+        "n": 5,
+        "pass_rate": 0.4,
+        "intent_accuracy": 0.4,
+        "route_accuracy": 0.6
+      },
+      "Finance": {
+        "n": 5,
+        "pass_rate": 0.8,
+        "intent_accuracy": 0.8,
+        "route_accuracy": 0.8
+      },
+      "reject": {
+        "n": 6,
+        "pass_rate": 1.0,
+        "intent_accuracy": 1.0,
+        "route_accuracy": 1.0
+      }
+    },
+    "n_failures": 7,
+    "failures": [
+      {
+        "id": "hr-maternity-01",
+        "query": "What is the maternity leave policy?",
+        "category": "HR",
+        "failures": [
+          "answer keywords missing: ['26 weeks'] | answer='the Maternity Benefit Act'"
+        ],
+        "predicted_intent": "leave_policy",
+        "predicted_route": "policy",
+        "answer": "the Maternity Benefit Act",
+        "citations": [
+          {
+            "document_title": "V2Solutions HR Global Employee Handbook Ver2.0",
+            "source_path": "HR/V2Solutions_HR_Global_Employee_Handbook _Ver2.0_HR_5_2026_05_04.pdf",
+            "chunk_id": "hr-leave-maternity-01",
+            "vector_rank": 1,
+            "vector_score": 0.6771,
+            "rerank_rank": 1,
+            "rerank_score": 3.4546,
+            "excerpt": "Maternity Leave: Eligible female employees are entitled to 26 weeks of maternity leave as per the Maternity Benefit Act. Of these, up to 8 weeks may be taken before the expected delivery date and the remaining weeks after delivery. Employees must submit a medical certificate and "
+          }
+        ]
+      },
+      {
+        "id": "hr-onboarding-01",
+        "query": "What happens on day one of onboarding?",
+        "category": "HR",
+        "failures": [
+          "answer keywords missing: ['orientation'] | answer='employees complete I-9 or local identity verification, receive laptop and access credentials'"
+        ],
+        "predicted_intent": "onboarding",
+        "predicted_route": "policy",
+        "answer": "employees complete I-9 or local identity verification, receive laptop and access credentials",
+        "citations": [
+          {
+            "document_title": "V2Solutions HR Global Employee Handbook Ver2.0",
+            "source_path": "HR/V2Solutions_HR_Global_Employee_Handbook _Ver2.0_HR_5_2026_05_04.pdf",
+            "chunk_id": "hr-onboarding-01",
+            "vector_rank": 1,
+            "vector_score": 0.4353,
+            "rerank_rank": 1,
+            "rerank_score": 6.3802,
+            "excerpt": "New Hire Onboarding: On day one, employees complete I-9 or local identity verification, receive laptop and access credentials, and attend a mandatory orientation covering the code of conduct and information security awareness. The HR buddy program assigns a peer mentor for the fi"
+          }
+        ]
+      },
+      {
+        "id": "hr-hinglish-01",
+        "query": "maternity leave kitne weeks milte hain?",
+        "category": "HR",
+        "failures": [
+          "intent: expected=leave_policy got=leave_application",
+          "route: expected=policy got=reject",
+          "scope: expected=['hr_handbook'] got=[]"
+        ],
+        "predicted_intent": "leave_application",
+        "predicted_route": "reject",
+        "answer": "",
+        "citations": []
+      },
+      {
+        "id": "it-mfa-01",
+        "query": "Is MFA required for VPN according to the information security policy?",
+        "category": "IT",
+        "failures": [
+          "intent: expected=security_policy got=vpn_help",
+          "route: expected=policy got=reject",
+          "scope: expected=['it_isms'] got=[]"
+        ],
+        "predicted_intent": "vpn_help",
+        "predicted_route": "reject",
+        "answer": "",
+        "citations": []
+      },
+      {
+        "id": "it-classification-01",
+        "query": "What are the data classification levels in ISMS?",
+        "category": "IT",
+        "failures": [
+          "intent: expected=security_policy got=project_policy",
+          "route: expected=policy got=fail_closed",
+          "scope: expected=['it_isms'] got=[]"
+        ],
+        "predicted_intent": "project_policy",
+        "predicted_route": "fail_closed",
+        "answer": "This policy topic is not available in the indexed knowledge corpus yet (fail-closed).",
+        "citations": []
+      },
+      {
+        "id": "it-awareness-01",
+        "query": "When must new joiners complete ISMS awareness training?",
+        "category": "IT",
+        "failures": [
+          "intent: expected=security_policy got=onboarding",
+          "scope: expected=['it_isms'] got=['hr_handbook']",
+          "answer keywords missing: ['15 days'] | answer='On day one'"
+        ],
+        "predicted_intent": "onboarding",
+        "predicted_route": "policy",
+        "answer": "On day one",
+        "citations": [
+          {
+            "document_title": "V2Solutions HR Global Employee Handbook Ver2.0",
+            "source_path": "HR/V2Solutions_HR_Global_Employee_Handbook _Ver2.0_HR_5_2026_05_04.pdf",
+            "chunk_id": "hr-onboarding-01",
+            "vector_rank": 1,
+            "vector_score": 0.4878,
+            "rerank_rank": 1,
+            "rerank_score": -3.4734,
+            "excerpt": "New Hire Onboarding: On day one, employees complete I-9 or local identity verification, receive laptop and access credentials, and attend a mandatory orientation covering the code of conduct and information security awareness. The HR buddy program assigns a peer mentor for the fi"
+          }
+        ]
+      },
+      {
+        "id": "fin-gpa-typo-01",
+        "query": "wat is gpa accident cover amount",
+        "category": "Finance",
+        "failures": [
+          "intent: expected=insurance_policy got=payslip",
+          "route: expected=policy got=reject",
+          "scope: expected=['finance_health_all'] got=[]"
+        ],
+        "predicted_intent": "payslip",
+        "predicted_route": "reject",
+        "answer": "",
+        "citations": []
+      }
+    ],
+    "generated_at": "2026-07-13T09:21:19.012604+00:00",
+    "eval_set": "C:\\Users\\amisha.singh\\OneDrive - V2 Tech Ventures Pvt Ltd\\Documents\\chatbotv2\\eval\\knowledge_eval_set.jsonl",
+    "retriever": "local_fixture",
+    "intent_model": "C:\\Users\\amisha.singh\\OneDrive - V2 Tech Ventures Pvt Ltd\\Documents\\chatbotv2\\model_results\\minilm_multitask_results\\minilm_multitask",
+    "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "qa_model": "deepset/minilm-uncased-squad2"
+  },
+  "n_traces": 26,
+  "sample_answers": [
+    {
+      "id": "hr-maternity-01",
+      "query": "What is the maternity leave policy?",
+      "answer": "the Maternity Benefit Act",
+      "citations": [
+        {
+          "document_title": "V2Solutions HR Global Employee Handbook Ver2.0",
+          "source_path": "HR/V2Solutions_HR_Global_Employee_Handbook _Ver2.0_HR_5_2026_05_04.pdf",
+          "chunk_id": "hr-leave-maternity-01",
+          "vector_rank": 1,
+          "vector_score": 0.6771,
+          "rerank_rank": 1,
+          "rerank_score": 3.4546,
+          "excerpt": "Maternity Leave: Eligible female employees are entitled to 26 weeks of maternity leave as per the Maternity Benefit Act. Of these, up to 8 weeks may be taken before the expected delivery date and the remaining weeks after delivery. Employees must submit a medical certificate and "
+        }
+      ],
+      "routing": {
+        "domain": "HR",
+        "intent": "leave_policy",
+        "domain_confidence": 0.8465,
+        "intent_confidence": 0.8703,
+        "source": "Policy",
+        "response_type": "extractive_qa",
+        "corpus_scopes_used": [
+          "hr_handbook"
+        ],
+        "reason": "Policy intent with resolved corpus scopes",
+        "top_intents": [
+          {
+            "intent": "leave_policy",
+            "confidence": 0.8703
+          },
+          {
+            "intent": "handbook_query",
+            "confidence": 0.0196
+          },
+          {
+            "intent": "office_timings",
+            "confidence": 0.0113
+          }
+        ],
+        "chunk_ids": [
+          "hr-leave-maternity-01",
+          "hr-leave-paternity-01",
+          "hr-leave-annual-01",
+          "hr-travel-01",
+          "hr-offboarding-01"
+        ],
+        "rerank_scores": [
+          3.4546,
+          -3.6681,
+          -7.9503,
+          -10.5774,
+          -10.8755
+        ],
+        "qa_source_chunk_id": "hr-leave-maternity-01"
+      },
+      "timings_ms": {
+        "classify_ms": 52.54,
+        "retrieve_ms": 8194.49,
+        "rerank_ms": 191.3,
+        "qa_ms": 226.59,
+        "total_ms": 17994.43
+      },
+      "passed": false
+    },
+    {
+      "id": "hr-paternity-01",
+      "query": "How many paternity leave days do I get?",
+      "answer": "5",
+      "citations": [
+        {
+          "document_title": "V2Solutions HR Global Employee Handbook Ver2.0",
+          "source_path": "HR/V2Solutions_HR_Global_Employee_Handbook _Ver2.0_HR_5_2026_05_04.pdf",
+          "chunk_id": "hr-leave-paternity-01",
+          "vector_rank": 1,
+          "vector_score": 0.7415,
+          "rerank_rank": 1,
+          "rerank_score": 7.045,
+          "excerpt": "Paternity Leave: Eligible male employees may take 5 working days of paternity leave within 3 months of the child's birth or adoption. Paternity leave is paid and does not deduct from annual privilege leave balance. Approval from the reporting manager is required. [FIXTURE FOR OFF"
+        }
+      ],
+      "routing": {
+        "domain": "HR",
+        "intent": "leave_policy",
+        "domain_confidence": 0.9528,
+        "intent_confidence": 0.4262,
+        "source": "Policy",
+        "response_type": "extractive_qa",
+        "corpus_scopes_used": [
+          "hr_handbook"
+        ],
+        "reason": "Policy intent with resolved corpus scopes",
+        "top_intents": [
+          {
+            "intent": "leave_policy",
+            "confidence": 0.4262
+          },
+          {
+            "intent": "leave_balance",
+            "confidence": 0.222
+          },
+          {
+            "intent": "leave_application",
+            "confidence": 0.0788
+          }
+        ],
+        "chunk_ids": [
+          "hr-leave-paternity-01",
+          "hr-leave-maternity-01",
+          "hr-leave-annual-01",
+          "hr-offboarding-01",
+          "hr-performance-01"
+        ],
+        "rerank_scores": [
+          7.045,
+          -0.895,
+          -2.7527,
+          -7.4293,
+          -9.4864
+        ],
+        "qa_source_chunk_id": "hr-leave-paternity-01"
+      },
+      "timings_ms": {
+        "classify_ms": 15.93,
+        "retrieve_ms": 20.61,
+        "rerank_ms": 134.51,
+        "qa_ms": 158.26,
+        "total_ms": 329.5
+      },
+      "passed": true
+    },
+    {
+      "id": "hr-annual-leave-01",
+      "query": "How many privilege leave days accrue per year?",
+      "answer": "18 days",
+      "citations": [
+        {
+          "document_title": "V2Solutions HR Global Employee Handbook Ver2.0",
+          "source_path": "HR/V2Solutions_HR_Global_Employee_Handbook _Ver2.0_HR_5_2026_05_04.pdf",
+          "chunk_id": "hr-leave-annual-01",
+          "vector_rank": 1,
+          "vector_score": 0.7477,
+          "rerank_rank": 1,
+          "rerank_score": 9.6274,
+          "excerpt": "Annual Privilege Leave (PL): Full-time employees accrue 18 days of privilege leave per calendar year. Leave must be applied through the HRMS portal and approved by the reporting manager. A maximum of 30 days of unused PL may be carried forward to the next year. [FIXTURE FOR OFFLI"
+        }
+      ],
+      "routing": {
+        "domain": "HR",
+        "intent": "leave_policy",
+        "domain_confidence": 0.7471,
+        "intent_confidence": 0.3977,
+        "source": "Policy",
+        "response_type": "extractive_qa",
+        "corpus_scopes_used": [
+          "hr_handbook"
+        ],
+        "reason": "Policy intent with resolved corpus scopes",
+        "top_intents": [
+          {
+            "intent": "leave_policy",
+            "confidence": 0.3977
+          },
+          {
+            "intent": "offboarding",
+            "confidence": 0.0787
+          },
+          {
+            "intent": "leave_application",
+            "confidence": 0.0629
+          }
+        ],
+        "chunk_ids": [
+          "hr-leave-annual-01",
+          "hr-leave-paternity-01",
+          "hr-leave-maternity-01",
+          "hr-offboarding-01",
+          "hr-performance-01"
+        ],
+        "rerank_scores": [
+          9.6274,
+          1.3464,
+          -4.3264,
+          -7.564,
+          -8.433
+        ],
+        "qa_source_chunk_id": "hr-leave-annual-01"
+      },
+      "timings_ms": {
+        "classify_ms": 16.39,
+        "retrieve_ms": 22.43,
+        "rerank_ms": 140.63,
+        "qa_ms": 154.29,
+        "total_ms": 333.92
+      },
+      "passed": true
+    },
+    {
+      "id": "hr-maternity-typo-01",
+      "query": "what is the maternity leave policey",
+      "answer": "Eligible female employees are entitled to 26 weeks of maternity leave",
+      "citations": [
+        {
+          "document_title": "V2Solutions HR Global Employee Handbook Ver2.0",
+          "source_path": "HR/V2Solutions_HR_Global_Employee_Handbook _Ver2.0_HR_5_2026_05_04.pdf",
+          "chunk_id": "hr-leave-maternity-01",
+          "vector_rank": 1,
+          "vector_score": 0.6392,
+          "rerank_rank": 1,
+          "rerank_score": -0.9137,
+          "excerpt": "Maternity Leave: Eligible female employees are entitled to 26 weeks of maternity leave as per the Maternity Benefit Act. Of these, up to 8 weeks may be taken before the expected delivery date and the remaining weeks after delivery. Employees must submit a medical certificate and "
+        }
+      ],
+      "routing": {
+        "domain": "HR",
+        "intent": "leave_policy",
+        "domain_confidence": 0.8842,
+        "intent_confidence": 0.8642,
+        "source": "Policy",
+        "response_type": "extractive_qa",
+        "corpus_scopes_used": [
+          "hr_handbook"
+        ],
+        "reason": "Policy intent with resolved corpus scopes",
+        "top_intents": [
+          {
+            "intent": "leave_policy",
+            "confidence": 0.8642
+          },
+          {
+            "intent": "handbook_query",
+            "confidence": 0.0257
+          },
+          {
+            "intent": "leave_application",
+            "confidence": 0.01
+          }
+        ],
+        "chunk_ids": [
+          "hr-leave-maternity-01",
+          "hr-leave-paternity-01",
+          "hr-leave-annual-01",
+          "hr-offboarding-01",
+          "hr-performance-01"
+        ],
+        "rerank_scores": [
+          -0.9137,
+          -7.6971,
+          -10.6317,
+          -11.3509,
+          -11.3909
+        ],
+        "qa_source_chunk_id": "hr-leave-maternity-01"
+      },
+      "timings_ms": {
+        "classify_ms": 15.43,
+        "retrieve_ms": 22.04,
+        "rerank_ms": 131.42,
+        "qa_ms": 156.02,
+        "total_ms": 325.13
+      },
+      "passed": true
+    },
+    {
+      "id": "hr-onboarding-01",
+      "query": "What happens on day one of onboarding?",
+      "answer": "employees complete I-9 or local identity verification, receive laptop and access credentials",
+      "citations": [
+        {
+          "document_title": "V2Solutions HR Global Employee Handbook Ver2.0",
+          "source_path": "HR/V2Solutions_HR_Global_Employee_Handbook _Ver2.0_HR_5_2026_05_04.pdf",
+          "chunk_id": "hr-onboarding-01",
+          "vector_rank": 1,
+          "vector_score": 0.4353,
+          "rerank_rank": 1,
+          "rerank_score": 6.3802,
+          "excerpt": "New Hire Onboarding: On day one, employees complete I-9 or local identity verification, receive laptop and access credentials, and attend a mandatory orientation covering the code of conduct and information security awareness. The HR buddy program assigns a peer mentor for the fi"
+        }
+      ],
+      "routing": {
+        "domain": "HR",
+        "intent": "onboarding",
+        "domain_confidence": 0.8318,
+        "intent_confidence": 0.9183,
+        "source": "Policy",
+        "response_type": "extractive_qa",
+        "corpus_scopes_used": [
+          "hr_handbook"
+        ],
+        "reason": "Policy intent with resolved corpus scopes",
+        "top_intents": [
+          {
+            "intent": "onboarding",
+            "confidence": 0.9183
+          },
+          {
+            "intent": "travel_policy",
+            "confidence": 0.0054
+          },
+          {
+            "intent": "project_policy",
+            "confidence": 0.0052
+          }
+        ],
+        "chunk_ids": [
+          "hr-onboarding-01",
+          "hr-offboarding-01",
+          "hr-leave-maternity-01",
+          "hr-travel-01",
+          "hr-leave-paternity-01"
+        ],
+        "rerank_scores": [
+          6.3802,
+          -10.8039,
+          -10.95,
+          -11.0179,
+          -11.217
+        ],
+        "qa_source_chunk_id": "hr-onboarding-01"
+      },
+      "timings_ms": {
+        "classify_ms": 14.57,
+        "retrieve_ms": 24.06,
+        "rerank_ms": 147.96,
+        "qa_ms": 191.04,
+        "total_ms": 377.87
+      },
+      "passed": false
+    },
+    {
+      "id": "hr-offboarding-01",
+      "query": "What is the resignation notice period?",
+      "answer": "30 calendar days",
+      "citations": [
+        {
+          "document_title": "V2Solutions HR Global Employee Handbook Ver2.0",
+          "source_path": "HR/V2Solutions_HR_Global_Employee_Handbook _Ver2.0_HR_5_2026_05_04.pdf",
+          "chunk_id": "hr-offboarding-01",
+          "vector_rank": 1,
+          "vector_score": 0.6965,
+          "rerank_rank": 1,
+          "rerank_score": 5.3324,
+          "excerpt": "Resignation and Offboarding: Employees must provide a written resignation with a minimum notice period of 30 calendar days unless otherwise stated in the employment contract. Exit clearance requires return of company assets, revocation of system access, and completion of the know"
+        }
+      ],
+      "routing": {
+        "domain": "HR",
+        "intent": "offboarding",
+        "domain_confidence": 0.896,
+        "intent_confidence": 0.8768,
+        "source": "Policy",
+        "response_type": "extractive_qa",
+        "corpus_scopes_used": [
+          "hr_handbook"
+        ],
+        "reason": "Policy intent with resolved corpus scopes",
+        "top_intents": [
+          {
+            "intent": "offboarding",
+            "confidence": 0.8768
+          },
+          {
+            "intent": "timesheet_status",
+            "confidence": 0.0163
+          },
+          {
+            "intent": "employee_profile",
+            "confidence": 0.0076
+          }
+        ],
+        "chunk_ids": [
+          "hr-offboarding-01",
+          "hr-leave-maternity-01",
+          "hr-leave-annual-01",
+          "hr-leave-paternity-01",
+          "hr-performance-01"
+        ],
+        "rerank_scores": [
+          5.3324,
+          -10.1152,
+          -10.5441,
+          -10.8339,
+          -11.0836
+        ],
+        "qa_source_chunk_id": "hr-offboarding-01"
+      },
+      "timings_ms": {
+        "classify_ms": 17.16,
+        "retrieve_ms": 23.99,
+        "rerank_ms": 150.0,
+        "qa_ms": 162.35,
+        "total_ms": 353.69
+      },
+      "passed": true
+    },
+    {
+      "id": "hr-handbook-01",
+      "query": "What sections does the employee handbook cover?",
+      "answer": "Asset Management sections",
+      "citations": [
+        {
+          "document_title": "V2Solutions HR Global Employee Handbook Ver2.0",
+          "source_path": "HR/V2Solutions_HR_Global_Employee_Handbook _Ver2.0_HR_5_2026_05_04.pdf",
+          "chunk_id": "hr-handbook-overview-01",
+          "vector_rank": 1,
+          "vector_score": 0.5753,
+          "rerank_rank": 1,
+          "rerank_score": 8.5271,
+          "excerpt": "Company Overview: V2 Solutions is organized into Delivery, HR, Finance, IT, and PMO functions. The employee handbook covers Company Overview, HR Policy Handbook, IT Policy Handbook (summary), and Asset Management sections. All employees must acknowledge the handbook annually via "
+        }
+      ],
+      "routing": {
+        "domain": "HR",
+        "intent": "handbook_query",
+        "domain_confidence": 0.936,
+        "intent_confidence": 0.7732,
+        "source": "Policy",
+        "response_type": "extractive_qa",
+        "corpus_scopes_used": [
+          "hr_handbook"
+        ],
+        "reason": "Policy intent with resolved corpus scopes",
+        "top_intents": [
+          {
+            "intent": "handbook_query",
+            "confidence": 0.7732
+          },
+          {
+            "intent": "onboarding",
+            "confidence": 0.048
+          },
+          {
+            "intent": "performance_policy",
+            "confidence": 0.0243
+          }
+        ],
+        "chunk_ids": [
+          "hr-handbook-overview-01",
+          "hr-onboarding-01",
+          "hr-performance-01",
+          "hr-offboarding-01",
+          "hr-leave-maternity-01"
+        ],
+        "rerank_scores": [
+          8.5271,
+          -7.6019,
+          -9.1671,
+          -9.4737,
+          -10.2171
+        ],
+        "qa_source_chunk_id": "hr-handbook-overview-01"
+      },
+      "timings_ms": {
+        "classify_ms": 14.04,
+        "retrieve_ms": 24.02,
+        "rerank_ms": 137.59,
+        "qa_ms": 168.04,
+        "total_ms": 343.87
+      },
+      "passed": true
+    },
+    {
+      "id": "hr-performance-01",
+      "query": "How often are performance reviews conducted?",
+      "answer": "twice a year",
+      "citations": [
+        {
+          "document_title": "V2Solutions HR Global Employee Handbook Ver2.0",
+          "source_path": "HR/V2Solutions_HR_Global_Employee_Handbook _Ver2.0_HR_5_2026_05_04.pdf",
+          "chunk_id": "hr-performance-01",
+          "vector_rank": 1,
+          "vector_score": 0.6763,
+          "rerank_rank": 1,
+          "rerank_score": 9.2094,
+          "excerpt": "Performance Management: Formal performance reviews are conducted twice a year in April and October. Goals are set in the HRMS at the start of each half-year. Employees rated Below Expectations may be placed on a Performance Improvement Plan (PIP) lasting 60 to 90 days. [FIXTURE F"
+        }
+      ],
+      "routing": {
+        "domain": "HR",
+        "intent": "performance_policy",
+        "domain_confidence": 0.8528,
+        "intent_confidence": 0.822,
+        "source": "Policy",
+        "response_type": "extractive_qa",
+        "corpus_scopes_used": [
+          "hr_handbook"
+        ],
+        "reason": "Policy intent with resolved corpus scopes",
+        "top_intents": [
+          {
+            "intent": "performance_policy",
+            "confidence": 0.822
+          },
+          {
+            "intent": "handbook_query",
+            "confidence": 0.0521
+          },
+          {
+            "intent": "payroll_schedule",
+            "confidence": 0.0131
+          }
+        ],
+        "chunk_ids": [
+          "hr-performance-01",
+          "hr-onboarding-01",
+          "hr-leave-annual-01",
+          "hr-offboarding-01",
+          "hr-leave-maternity-01"
+        ],
+        "rerank_scores": [
+          9.2094,
+          -10.0297,
+          -10.3249,
+          -10.3883,
+          -10.644
+        ],
+        "qa_source_chunk_id": "hr-performance-01"
+      },
+      "timings_ms": {
+        "classify_ms": 17.72,
+        "retrieve_ms": 23.38,
+        "rerank_ms": 136.13,
+        "qa_ms": 154.09,
+        "total_ms": 331.5
+      },
+      "passed": true
+    },
+    {
+      "id": "hr-travel-01",
+      "query": "What is the domestic travel per diem?",
+      "answer": "INR 1,500 per day",
+      "citations": [
+        {
+          "document_title": "V2Solutions HR Global Employee Handbook Ver2.0",
+          "source_path": "HR/V2Solutions_HR_Global_Employee_Handbook _Ver2.0_HR_5_2026_05_04.pdf",
+          "chunk_id": "hr-travel-01",
+          "vector_rank": 1,
+          "vector_score": 0.5521,
+          "rerank_rank": 1,
+          "rerank_score": 7.4537,
+          "excerpt": "Business Travel Policy: Domestic travel requires manager approval in the travel portal at least 3 business days in advance. Economy class is the default for flights under 6 hours. Per diem for domestic travel is INR 1,500 per day covering meals. Hotel bookings must use preferred "
+        }
+      ],
+      "routing": {
+        "domain": "Administration",
+        "intent": "travel_policy",
+        "domain_confidence": 0.5793,
+        "intent_confidence": 0.7996,
+        "source": "Policy",
+        "response_type": "extractive_qa",
+        "corpus_scopes_used": [
+          "hr_handbook"
+        ],
+        "reason": "Policy intent with resolved corpus scopes",
+        "top_intents": [
+          {
+            "intent": "travel_policy",
+            "confidence": 0.7996
+          },
+          {
+            "intent": "reimbursement_policy",
+            "confidence": 0.0807
+          },
+          {
+            "intent": "leave_policy",
+            "confidence": 0.01
+          }
+        ],
+        "chunk_ids": [
+          "hr-travel-01",
+          "hr-leave-annual-01",
+          "hr-leave-maternity-01",
+          "hr-performance-01",
+          "hr-handbook-overview-01"
+        ],
+        "rerank_scores": [
+          7.4537,
+          -11.2603,
+          -11.3587,
+          -11.4187,
+          -11.4502
+        ],
+        "qa_source_chunk_id": "hr-travel-01"
+      },
+      "timings_ms": {
+        "classify_ms": 15.35,
+        "retrieve_ms": 20.21,
+        "rerank_ms": 127.16,
+        "qa_ms": 153.41,
+        "total_ms": 316.31
+      },
+      "passed": true
+    },
+    {
+      "id": "hr-hinglish-01",
+      "query": "maternity leave kitne weeks milte hain?",
+      "answer": null,
+      "citations": [],
+      "routing": {
+        "domain": "HR",
+        "intent": "leave_application",
+        "domain_confidence": 0.9293,
+        "intent_confidence": 0.3844,
+        "source": "API",
+        "response_type": "template",
+        "corpus_scopes_used": [],
+        "reason": "Intent 'leave_application' is not a Policy/extractive_qa route (source=API). Not handled by knowledge path.",
+        "top_intents": [
+          {
+            "intent": "leave_application",
+            "confidence": 0.3844
+          },
+          {
+            "intent": "leave_policy",
+            "confidence": 0.326
+          },
+          {
+            "intent": "leave_balance",
+            "confidence": 0.0399
+          }
+        ]
+      },
+      "timings_ms": {
+        "classify_ms": 14.6,
+        "retrieve_ms": 0.0,
+        "rerank_ms": 0.0,
+        "qa_ms": 0.0,
+        "total_ms": 14.63
+      },
+      "passed": false
+    },
+    {
+      "id": "it-mfa-01",
+      "query": "Is MFA required for VPN according to the information security policy?",
+      "answer": null,
+      "citations": [],
+      "routing": {
+        "domain": "IT",
+        "intent": "vpn_help",
+        "domain_confidence": 0.8663,
+        "intent_confidence": 0.7569,
+        "source": "Hybrid",
+        "response_type": "slm",
+        "corpus_scopes_used": [],
+        "reason": "Intent 'vpn_help' is not a Policy/extractive_qa route (source=Hybrid). Not handled by knowledge path.",
+        "top_intents": [
+          {
+            "intent": "vpn_help",
+            "confidence": 0.7569
+          },
+          {
+            "intent": "security_policy",
+            "confidence": 0.0721
+          },
+          {
+            "intent": "handbook_query",
+            "confidence": 0.0159
+          }
+        ]
+      },
+      "timings_ms": {
+        "classify_ms": 15.35,
+        "retrieve_ms": 0.0,
+        "rerank_ms": 0.0,
+        "qa_ms": 0.0,
+        "total_ms": 15.38
+      },
+      "passed": false
+    },
+    {
+      "id": "it-classification-01",
+      "query": "What are the data classification levels in ISMS?",
+      "answer": "This policy topic is not available in the indexed knowledge corpus yet (fail-closed).",
+      "citations": [],
+      "routing": {
+        "domain": "PMO",
+        "intent": "project_policy",
+        "domain_confidence": 0.379,
+        "intent_confidence": 0.3084,
+        "source": "Policy",
+        "response_type": "extractive_qa",
+        "corpus_scopes_used": [],
+        "reason": "Policy intent 'project_policy' has no indexed corpus scopes (fail-closed).",
+        "top_intents": [
+          {
+            "intent": "project_policy",
+            "confidence": 0.3084
+          },
+          {
+            "intent": "security_policy",
+            "confidence": 0.1398
+          },
+          {
+            "intent": "performance_policy",
+            "confidence": 0.0905
+          }
+        ]
+      },
+      "timings_ms": {
+        "classify_ms": 14.76,
+        "retrieve_ms": 0.0,
+        "rerank_ms": 0.0,
+        "qa_ms": 0.0,
+        "total_ms": 14.82
+      },
+      "passed": false
+    },
+    {
+      "id": "it-incident-01",
+      "query": "How soon must an information security incident be reported?",
+      "answer": "within 24 hours of discovery",
+      "citations": [
+        {
+          "document_title": "Information Security Risk Management Standard",
+          "source_path": "IT/ISMS/V2Solutions_CQ_Information_Security_Risk_Management_Standard_04_02_2026.pdf",
+          "chunk_id": "it-isms-risk-01",
+          "vector_rank": 1,
+          "vector_score": 0.5367,
+          "rerank_rank": 1,
+          "rerank_score": 7.6664,
+          "excerpt": "Risk Management: Information security risks are assessed quarterly. Residual risks rated High must have an approved treatment plan within 30 days. Incident reports must be filed in the ISMS portal within 24 hours of discovery. [FIXTURE FOR OFFLINE EVAL (not real SharePoint conten"
+        },
+        {
+          "document_title": "ISMS Awareness and Communication Plan",
+          "source_path": "IT/ISMS/V2Solutions_CQ_ISMS_Awareness_and_Communication_Plan_04_02_2026.pdf",
+          "chunk_id": "it-isms-awareness-01",
+          "vector_rank": 2,
+          "vector_score": 0.3857,
+          "rerank_rank": 2,
+          "rerank_score": -0.1063,
+          "excerpt": "ISMS Awareness: All employees complete mandatory information security awareness training within 15 days of joining and annually thereafter. Phishing simulation exercises are conducted at least twice per year. Failure to complete training may result in access suspension. [FIXTURE "
+        },
+        {
+          "document_title": "ISMS Policy Manual",
+          "source_path": "IT/ISMS/V2Solutions_CQ_ISMS_Policy_Manual_04-03-2026.pdf",
+          "chunk_id": "it-isms-manual-01",
+          "vector_rank": 4,
+          "vector_score": 0.2498,
+          "rerank_rank": 3,
+          "rerank_score": -4.7601,
+          "excerpt": "ISMS Policy Manual: The ISMS scope covers all V2 Solutions offices and remote workers handling client data. Acceptable use of IT assets forbids installation of unapproved software. Lost or stolen devices must be reported immediately to the IT Service Desk and ISMS team. [FIXTURE "
+        },
+        {
+          "document_title": "Corporate Information Security Policy",
+          "source_path": "IT/ISMS/V2Solutions_CQ_Corporate_Information_Security_Policy_04_02_2026.pdf",
+          "chunk_id": "it-isms-policy-01",
+          "vector_rank": 3,
+          "vector_score": 0.2943,
+          "rerank_rank": 4,
+          "rerank_score": -5.9392,
+          "excerpt": "Information Security Policy: All employees must protect confidentiality, integrity, and availability of company and client data. Passwords must be at least 12 characters and multi-factor authentication (MFA) is mandatory for VPN and cloud admin accounts. Sharing of credentials is"
+        },
+        {
+          "document_title": "Information Security Classification Standard",
+          "source_path": "IT/ISMS/V2Solutions_CQ_Information_Security_Classification_Standard_04_02_2026.pdf",
+          "chunk_id": "it-isms-classification-01",
+          "vector_rank": 5,
+          "vector_score": 0.2263,
+          "rerank_rank": 5,
+          "rerank_score": -10.2087,
+          "excerpt": "Data Classification Standard: Information is classified as Public, Internal, Confidential, or Restricted. Confidential and Restricted data must not be stored on personal devices. Restricted data requires encryption at rest and in transit and access only on a need-to-know basis. ["
+        }
+      ],
+      "routing": {
+        "domain": "IT",
+        "intent": "security_policy",
+        "domain_confidence": 0.8393,
+        "intent_confidence": 0.8456,
+        "source": "Policy",
+        "response_type": "extractive_qa",
+        "corpus_scopes_used": [
+          "it_isms"
+        ],
+        "reason": "Policy intent with resolved corpus scopes",
+        "top_intents": [
+          {
+            "intent": "security_policy",
+            "confidence": 0.8456
+          },
+          {
+            "intent": "handbook_query",
+            "confidence": 0.0326
+          },
+          {
+            "intent": "password_reset",
+            "confidence": 0.0098
+          }
+        ],
+        "chunk_ids": [
+          "it-isms-risk-01",
+          "it-isms-awareness-01",
+          "it-isms-manual-01",
+          "it-isms-policy-01",
+          "it-isms-classification-01"
+        ],
+        "rerank_scores": [
+          7.6664,
+          -0.1063,
+          -4.7601,
+          -5.9392,
+          -10.2087
+        ],
+        "qa_source_chunk_id": "it-isms-risk-01"
+      },
+      "timings_ms": {
+        "classify_ms": 14.12,
+        "retrieve_ms": 19.52,
+        "rerank_ms": 90.39,
+        "qa_ms": 140.73,
+        "total_ms": 264.97
+      },
+      "passed": true
+    },
+    {
+      "id": "it-awareness-01",
+      "query": "When must new joiners complete ISMS awareness training?",
+      "answer": "On day one",
+      "citations": [
+        {
+          "document_title": "V2Solutions HR Global Employee Handbook Ver2.0",
+          "source_path": "HR/V2Solutions_HR_Global_Employee_Handbook _Ver2.0_HR_5_2026_05_04.pdf",
+          "chunk_id": "hr-onboarding-01",
+          "vector_rank": 1,
+          "vector_score": 0.4878,
+          "rerank_rank": 1,
+          "rerank_score": -3.4734,
+          "excerpt": "New Hire Onboarding: On day one, employees complete I-9 or local identity verification, receive laptop and access credentials, and attend a mandatory orientation covering the code of conduct and information security awareness. The HR buddy program assigns a peer mentor for the fi"
+        }
+      ],
+      "routing": {
+        "domain": "HR",
+        "intent": "onboarding",
+        "domain_confidence": 0.6674,
+        "intent_confidence": 0.8389,
+        "source": "Policy",
+        "response_type": "extractive_qa",
+        "corpus_scopes_used": [
+          "hr_handbook"
+        ],
+        "reason": "Policy intent with resolved corpus scopes",
+        "top_intents": [
+          {
+            "intent": "onboarding",
+            "confidence": 0.8389
+          },
+          {
+            "intent": "handbook_query",
+            "confidence": 0.0199
+          },
+          {
+            "intent": "project_policy",
+            "confidence": 0.0169
+          }
+        ],
+        "chunk_ids": [
+          "hr-onboarding-01",
+          "hr-leave-annual-01",
+          "hr-performance-01",
+          "hr-leave-maternity-01",
+          "hr-offboarding-01"
+        ],
+        "rerank_scores": [
+          -3.4734,
+          -10.6621,
+          -10.6646,
+          -10.862,
+          -11.106
+        ],
+        "qa_source_chunk_id": "hr-onboarding-01"
+      },
+      "timings_ms": {
+        "classify_ms": 16.5,
+        "retrieve_ms": 20.28,
+        "rerank_ms": 129.45,
+        "qa_ms": 151.29,
+        "total_ms": 317.68
+      },
+      "passed": false
+    },
+    {
+      "id": "it-lost-device-01",
+      "query": "What should I do if my company device is stolen?",
+      "answer": "reported immediately to the IT Service Desk and ISMS team",
+      "citations": [
+        {
+          "document_title": "ISMS Policy Manual",
+          "source_path": "IT/ISMS/V2Solutions_CQ_ISMS_Policy_Manual_04-03-2026.pdf",
+          "chunk_id": "it-isms-manual-01",
+          "vector_rank": 1,
+          "vector_score": 0.3501,
+          "rerank_rank": 1,
+          "rerank_score": -2.0886,
+          "excerpt": "ISMS Policy Manual: The ISMS scope covers all V2 Solutions offices and remote workers handling client data. Acceptable use of IT assets forbids installation of unapproved software. Lost or stolen devices must be reported immediately to the IT Service Desk and ISMS team. [FIXTURE "
+        },
+        {
+          "document_title": "Corporate Information Security Policy",
+          "source_path": "IT/ISMS/V2Solutions_CQ_Corporate_Information_Security_Policy_04_02_2026.pdf",
+          "chunk_id": "it-isms-policy-01",
+          "vector_rank": 2,
+          "vector_score": 0.2097,
+          "rerank_rank": 2,
+          "rerank_score": -9.9908,
+          "excerpt": "Information Security Policy: All employees must protect confidentiality, integrity, and availability of company and client data. Passwords must be at least 12 characters and multi-factor authentication (MFA) is mandatory for VPN and cloud admin accounts. Sharing of credentials is"
+        },
+        {
+          "document_title": "Information Security Classification Standard",
+          "source_path": "IT/ISMS/V2Solutions_CQ_Information_Security_Classification_Standard_04_02_2026.pdf",
+          "chunk_id": "it-isms-classification-01",
+          "vector_rank": 5,
+          "vector_score": 0.1555,
+          "rerank_rank": 3,
+          "rerank_score": -10.5646,
+          "excerpt": "Data Classification Standard: Information is classified as Public, Internal, Confidential, or Restricted. Confidential and Restricted data must not be stored on personal devices. Restricted data requires encryption at rest and in transit and access only on a need-to-know basis. ["
+        },
+        {
+          "document_title": "Information Security Risk Management Standard",
+          "source_path": "IT/ISMS/V2Solutions_CQ_Information_Security_Risk_Management_Standard_04_02_2026.pdf",
+          "chunk_id": "it-isms-risk-01",
+          "vector_rank": 3,
+          "vector_score": 0.1825,
+          "rerank_rank": 4,
+          "rerank_score": -11.1681,
+          "excerpt": "Risk Management: Information security risks are assessed quarterly. Residual risks rated High must have an approved treatment plan within 30 days. Incident reports must be filed in the ISMS portal within 24 hours of discovery. [FIXTURE FOR OFFLINE EVAL (not real SharePoint conten"
+        },
+        {
+          "document_title": "ISMS Awareness and Communication Plan",
+          "source_path": "IT/ISMS/V2Solutions_CQ_ISMS_Awareness_and_Communication_Plan_04_02_2026.pdf",
+          "chunk_id": "it-isms-awareness-01",
+          "vector_rank": 4,
+          "vector_score": 0.166,
+          "rerank_rank": 5,
+          "rerank_score": -11.1902,
+          "excerpt": "ISMS Awareness: All employees complete mandatory information security awareness training within 15 days of joining and annually thereafter. Phishing simulation exercises are conducted at least twice per year. Failure to complete training may result in access suspension. [FIXTURE "
+        }
+      ],
+      "routing": {
+        "domain": "IT",
+        "intent": "security_policy",
+        "domain_confidence": 0.8186,
+        "intent_confidence": 0.5834,
+        "source": "Policy",
+        "response_type": "extractive_qa",
+        "corpus_scopes_used": [
+          "it_isms"
+        ],
+        "reason": "Policy intent with resolved corpus scopes",
+        "top_intents": [
+          {
+            "intent": "security_policy",
+            "confidence": 0.5834
+          },
+          {
+            "intent": "asset_request",
+            "confidence": 0.0841
+          },
+          {
+            "intent": "reimbursement_policy",
+            "confidence": 0.0469
+          }
+        ],
+        "chunk_ids": [
+          "it-isms-manual-01",
+          "it-isms-policy-01",
+          "it-isms-classification-01",
+          "it-isms-risk-01",
+          "it-isms-awareness-01"
+        ],
+        "rerank_scores": [
+          -2.0886,
+          -9.9908,
+          -10.5646,
+          -11.1681,
+          -11.1902
+        ],
+        "qa_source_chunk_id": "it-isms-manual-01"
+      },
+      "timings_ms": {
+        "classify_ms": 15.24,
+        "retrieve_ms": 19.92,
+        "rerank_ms": 91.15,
+        "qa_ms": 140.17,
+        "total_ms": 266.79
+      },
+      "passed": true
+    },
+    {
+      "id": "fin-gpa-01",
+      "query": "What is the GPA sum insured under the accident policy?",
+      "answer": "INR 10,00,000",
+      "citations": [
+        {
+          "document_title": "V2TV GPA Renewal Policy Feb 2025",
+          "source_path": "Finance/Health Policies/Accident policy/V2TV_GPA_Renewal_Policy_Feb_2025.pdf",
+          "chunk_id": "fin-gpa-01",
+          "vector_rank": 1,
+          "vector_score": 0.8151,
+          "rerank_rank": 1,
+          "rerank_score": 8.5712,
+          "excerpt": "Group Personal Accident (GPA) Policy: All permanent employees are covered under GPA with a sum insured of INR 10,00,000. Coverage includes accidental death, permanent total disability, and temporary total disability. Temporary total disability benefit is 1% of sum insured per wee"
+        }
+      ],
+      "routing": {
+        "domain": "Finance",
+        "intent": "insurance_policy",
+        "domain_confidence": 0.8758,
+        "intent_confidence": 0.7059,
+        "source": "Policy",
+        "response_type": "extractive_qa",
+        "corpus_scopes_used": [
+          "finance_accident"
+        ],
+        "reason": "Policy intent with resolved corpus scopes",
+        "top_intents": [
+          {
+            "intent": "insurance_policy",
+            "confidence": 0.7059
+          },
+          {
+            "intent": "claim_process",
+            "confidence": 0.113
+          },
+          {
+            "intent": "claim_status",
+            "confidence": 0.0205
+          }
+        ],
+        "chunk_ids": [
+          "fin-gpa-01"
+        ],
+        "rerank_scores": [
+          8.5712
+        ],
+        "qa_source_chunk_id": "fin-gpa-01"
+      },
+      "timings_ms": {
+        "classify_ms": 15.28,
+        "retrieve_ms": 20.29,
+        "rerank_ms": 32.13,
+        "qa_ms": 59.17,
+        "total_ms": 127.01
+      },
+      "passed": true
+    },
+    {
+      "id": "fin-mediclaim-01",
+      "query": "What is the family floater sum insured for group mediclaim?",
+      "answer": "INR 5,00,000",
+      "citations": [
+        {
+          "document_title": "Aditya Birla Group Mediclaim Policy Summary",
+          "source_path": "Finance/Health Policies/Aditya Birla Health Insurance (Group Mediclaim)/Group_Mediclaim_Policy_Summary.pdf",
+          "chunk_id": "fin-mediclaim-01",
+          "vector_rank": 1,
+          "vector_score": 0.7172,
+          "rerank_rank": 1,
+          "rerank_score": 8.5171,
+          "excerpt": "Group Mediclaim (Aditya Birla Health Insurance): Employees and dependents are covered for hospitalization with a family floater sum insured of INR 5,00,000. Pre-existing diseases are covered after 12 months of continuous coverage. Cashless treatment is available at network hospit"
+        },
+        {
+          "document_title": "Volo Portal Claim Manual",
+          "source_path": "Finance/Health Policies/Aditya Birla Health Insurance (Group Mediclaim)/Volo_Portal_Manual.pdf",
+          "chunk_id": "fin-mediclaim-claim-01",
+          "vector_rank": 2,
+          "vector_score": 0.3622,
+          "rerank_rank": 2,
+          "rerank_score": -7.4415,
+          "excerpt": "Mediclaim Claim Process: For cashless claims, obtain pre-authorization via the Volo portal or hospital TPA desk at least 48 hours before planned admission. For reimbursement claims, submit discharge summary, original bills, and investigation reports within 30 days of discharge th"
+        }
+      ],
+      "routing": {
+        "domain": "Finance",
+        "intent": "insurance_policy",
+        "domain_confidence": 0.9525,
+        "intent_confidence": 0.8609,
+        "source": "Policy",
+        "response_type": "extractive_qa",
+        "corpus_scopes_used": [
+          "finance_mediclaim"
+        ],
+        "reason": "Policy intent with resolved corpus scopes",
+        "top_intents": [
+          {
+            "intent": "insurance_policy",
+            "confidence": 0.8609
+          },
+          {
+            "intent": "claim_process",
+            "confidence": 0.0388
+          },
+          {
+            "intent": "claim_status",
+            "confidence": 0.0088
+          }
+        ],
+        "chunk_ids": [
+          "fin-mediclaim-01",
+          "fin-mediclaim-claim-01"
+        ],
+        "rerank_scores": [
+          8.5171,
+          -7.4415
+        ],
+        "qa_source_chunk_id": "fin-mediclaim-01"
+      },
+      "timings_ms": {
+        "classify_ms": 15.44,
+        "retrieve_ms": 21.8,
+        "rerank_ms": 53.74,
+        "qa_ms": 93.42,
+        "total_ms": 184.56
+      },
+      "passed": true
+    },
+    {
+      "id": "fin-gtl-01",
+      "query": "How much is the Group Term Life sum insured?",
+      "answer": "equal to 3 times annual basic salary",
+      "citations": [
+        {
+          "document_title": "V2TV GTL Policy 2025",
+          "source_path": "Finance/Health Policies/Group_Term_Life_Insurance/V2TV_GTL_Policy Copy_2025_07_22 to 2025_08_12.pdf",
+          "chunk_id": "fin-gtl-01",
+          "vector_rank": 1,
+          "vector_score": 0.7164,
+          "rerank_rank": 1,
+          "rerank_score": 8.2665,
+          "excerpt": "Group Term Life (GTL) Insurance: Permanent employees are covered for a life sum insured equal to 3 times annual basic salary, subject to a maximum of INR 50,00,000. The nominee registered in HRMS receives the benefit upon death of the insured employee during the policy period. No"
+        }
+      ],
+      "routing": {
+        "domain": "Finance",
+        "intent": "insurance_policy",
+        "domain_confidence": 0.9504,
+        "intent_confidence": 0.8842,
+        "source": "Policy",
+        "response_type": "extractive_qa",
+        "corpus_scopes_used": [
+          "finance_gtl"
+        ],
+        "reason": "Policy intent with resolved corpus scopes",
+        "top_intents": [
+          {
+            "intent": "insurance_policy",
+            "confidence": 0.8842
+          },
+          {
+            "intent": "claim_process",
+            "confidence": 0.022
+          },
+          {
+            "intent": "reimbursement_status",
+            "confidence": 0.0066
+          }
+        ],
+        "chunk_ids": [
+          "fin-gtl-01"
+        ],
+        "rerank_scores": [
+          8.2665
+        ],
+        "qa_source_chunk_id": "fin-gtl-01"
+      },
+      "timings_ms": {
+        "classify_ms": 14.56,
+        "retrieve_ms": 21.78,
+        "rerank_ms": 34.08,
+        "qa_ms": 57.39,
+        "total_ms": 127.99
+      },
+      "passed": true
+    },
+    {
+      "id": "fin-claim-01",
+      "query": "How do I file a mediclaim reimbursement claim?",
+      "answer": "through the Volo mobile app or portal",
+      "citations": [
+        {
+          "document_title": "Volo Portal Claim Manual",
+          "source_path": "Finance/Health Policies/Aditya Birla Health Insurance (Group Mediclaim)/Volo_Portal_Manual.pdf",
+          "chunk_id": "fin-mediclaim-claim-01",
+          "vector_rank": 1,
+          "vector_score": 0.6395,
+          "rerank_rank": 1,
+          "rerank_score": 7.2279,
+          "excerpt": "Mediclaim Claim Process: For cashless claims, obtain pre-authorization via the Volo portal or hospital TPA desk at least 48 hours before planned admission. For reimbursement claims, submit discharge summary, original bills, and investigation reports within 30 days of discharge th"
+        },
+        {
+          "document_title": "Aditya Birla Group Mediclaim Policy Summary",
+          "source_path": "Finance/Health Policies/Aditya Birla Health Insurance (Group Mediclaim)/Group_Mediclaim_Policy_Summary.pdf",
+          "chunk_id": "fin-mediclaim-01",
+          "vector_rank": 2,
+          "vector_score": 0.4671,
+          "rerank_rank": 2,
+          "rerank_score": -4.7044,
+          "excerpt": "Group Mediclaim (Aditya Birla Health Insurance): Employees and dependents are covered for hospitalization with a family floater sum insured of INR 5,00,000. Pre-existing diseases are covered after 12 months of continuous coverage. Cashless treatment is available at network hospit"
+        },
+        {
+          "document_title": "V2TV GPA Renewal Policy Feb 2025",
+          "source_path": "Finance/Health Policies/Accident policy/V2TV_GPA_Renewal_Policy_Feb_2025.pdf",
+          "chunk_id": "fin-gpa-01",
+          "vector_rank": 3,
+          "vector_score": 0.2807,
+          "rerank_rank": 3,
+          "rerank_score": -9.9296,
+          "excerpt": "Group Personal Accident (GPA) Policy: All permanent employees are covered under GPA with a sum insured of INR 10,00,000. Coverage includes accidental death, permanent total disability, and temporary total disability. Temporary total disability benefit is 1% of sum insured per wee"
+        },
+        {
+          "document_title": "V2TV GTL Policy 2025",
+          "source_path": "Finance/Health Policies/Group_Term_Life_Insurance/V2TV_GTL_Policy Copy_2025_07_22 to 2025_08_12.pdf",
+          "chunk_id": "fin-gtl-01",
+          "vector_rank": 4,
+          "vector_score": 0.2041,
+          "rerank_rank": 4,
+          "rerank_score": -10.8606,
+          "excerpt": "Group Term Life (GTL) Insurance: Permanent employees are covered for a life sum insured equal to 3 times annual basic salary, subject to a maximum of INR 50,00,000. The nominee registered in HRMS receives the benefit upon death of the insured employee during the policy period. No"
+        }
+      ],
+      "routing": {
+        "domain": "Finance",
+        "intent": "claim_process",
+        "domain_confidence": 0.9272,
+        "intent_confidence": 0.6644,
+        "source": "Policy",
+        "response_type": "extractive_qa",
+        "corpus_scopes_used": [
+          "finance_health_all"
+        ],
+        "reason": "Policy intent with resolved corpus scopes",
+        "top_intents": [
+          {
+            "intent": "claim_process",
+            "confidence": 0.6644
+          },
+          {
+            "intent": "claim_status",
+            "confidence": 0.1758
+          },
+          {
+            "intent": "insurance_policy",
+            "confidence": 0.0189
+          }
+        ],
+        "chunk_ids": [
+          "fin-mediclaim-claim-01",
+          "fin-mediclaim-01",
+          "fin-gpa-01",
+          "fin-gtl-01"
+        ],
+        "rerank_scores": [
+          7.2279,
+          -4.7044,
+          -9.9296,
+          -10.8606
+        ],
+        "qa_source_chunk_id": "fin-mediclaim-claim-01"
+      },
+      "timings_ms": {
+        "classify_ms": 16.82,
+        "retrieve_ms": 21.18,
+        "rerank_ms": 87.62,
+        "qa_ms": 234.89,
+        "total_ms": 360.7
+      },
+      "passed": true
+    },
+    {
+      "id": "fin-gpa-typo-01",
+      "query": "wat is gpa accident cover amount",
+      "answer": null,
+      "citations": [],
+      "routing": {
+        "domain": "Finance",
+        "intent": "payslip",
+        "domain_confidence": 0.9694,
+        "intent_confidence": 0.1301,
+        "source": "API",
+        "response_type": "template",
+        "corpus_scopes_used": [],
+        "reason": "Intent confidence 0.130 below floor 0.250",
+        "top_intents": [
+          {
+            "intent": "payslip",
+            "confidence": 0.1301
+          },
+          {
+            "intent": "salary",
+            "confidence": 0.0997
+          },
+          {
+            "intent": "insurance_policy",
+            "confidence": 0.0895
+          }
+        ]
+      },
+      "timings_ms": {
+        "classify_ms": 14.83,
+        "retrieve_ms": 0.0,
+        "rerank_ms": 0.0,
+        "qa_ms": 0.0,
+        "total_ms": 14.86
+      },
+      "passed": false
+    },
+    {
+      "id": "reject-leave-balance-01",
+      "query": "how many leaves do i have left",
+      "answer": null,
+      "citations": [],
+      "routing": {
+        "domain": "HR",
+        "intent": "leave_balance",
+        "domain_confidence": 0.911,
+        "intent_confidence": 0.884,
+        "source": "API",
+        "response_type": "template",
+        "corpus_scopes_used": [],
+        "reason": "Intent 'leave_balance' is not a Policy/extractive_qa route (source=API). Not handled by knowledge path.",
+        "top_intents": [
+          {
+            "intent": "leave_balance",
+            "confidence": 0.884
+          },
+          {
+            "intent": "leave_policy",
+            "confidence": 0.012
+          },
+          {
+            "intent": "offboarding",
+            "confidence": 0.0102
+          }
+        ]
+      },
+      "timings_ms": {
+        "classify_ms": 15.08,
+        "retrieve_ms": 0.0,
+        "rerank_ms": 0.0,
+        "qa_ms": 0.0,
+        "total_ms": 15.11
+      },
+      "passed": true
+    },
+    {
+      "id": "reject-payslip-01",
+      "query": "can you show my payslip for March",
+      "answer": null,
+      "citations": [],
+      "routing": {
+        "domain": "Finance",
+        "intent": "payslip",
+        "domain_confidence": 0.9071,
+        "intent_confidence": 0.9363,
+        "source": "API",
+        "response_type": "template",
+        "corpus_scopes_used": [],
+        "reason": "Intent 'payslip' is not a Policy/extractive_qa route (source=API). Not handled by knowledge path.",
+        "top_intents": [
+          {
+            "intent": "payslip",
+            "confidence": 0.9363
+          },
+          {
+            "intent": "salary",
+            "confidence": 0.0067
+          },
+          {
+            "intent": "attendance",
+            "confidence": 0.0049
+          }
+        ]
+      },
+      "timings_ms": {
+        "classify_ms": 14.2,
+        "retrieve_ms": 0.0,
+        "rerank_ms": 0.0,
+        "qa_ms": 0.0,
+        "total_ms": 14.23
+      },
+      "passed": true
+    },
+    {
+      "id": "reject-password-01",
+      "query": "pls reset my pasword asap",
+      "answer": null,
+      "citations": [],
+      "routing": {
+        "domain": "IT",
+        "intent": "password_reset",
+        "domain_confidence": 0.9166,
+        "intent_confidence": 0.8955,
+        "source": "API",
+        "response_type": "template",
+        "corpus_scopes_used": [],
+        "reason": "Intent 'password_reset' is not a Policy/extractive_qa route (source=API). Not handled by knowledge path.",
+        "top_intents": [
+          {
+            "intent": "password_reset",
+            "confidence": 0.8955
+          },
+          {
+            "intent": "account_unlock",
+            "confidence": 0.0267
+          },
+          {
+            "intent": "access_request",
+            "confidence": 0.0073
+          }
+        ]
+      },
+      "timings_ms": {
+        "classify_ms": 13.8,
+        "retrieve_ms": 0.0,
+        "rerank_ms": 0.0,
+        "qa_ms": 0.0,
+        "total_ms": 13.83
+      },
+      "passed": true
+    },
+    {
+      "id": "reject-timesheet-01",
+      "query": "has my timesheet been approved yet",
+      "answer": null,
+      "citations": [],
+      "routing": {
+        "domain": "PMO",
+        "intent": "timesheet_status",
+        "domain_confidence": 0.8746,
+        "intent_confidence": 0.9044,
+        "source": "API",
+        "response_type": "template",
+        "corpus_scopes_used": [],
+        "reason": "Intent 'timesheet_status' is not a Policy/extractive_qa route (source=API). Not handled by knowledge path.",
+        "top_intents": [
+          {
+            "intent": "timesheet_status",
+            "confidence": 0.9044
+          },
+          {
+            "intent": "timesheet_submission",
+            "confidence": 0.0068
+          },
+          {
+            "intent": "resource_allocation",
+            "confidence": 0.005
+          }
+        ]
+      },
+      "timings_ms": {
+        "classify_ms": 18.47,
+        "retrieve_ms": 0.0,
+        "rerank_ms": 0.0,
+        "qa_ms": 0.0,
+        "total_ms": 18.49
+      },
+      "passed": true
+    },
+    {
+      "id": "fail-project-policy-01",
+      "query": "What is the project delivery policy for escalation?",
+      "answer": "This policy topic is not available in the indexed knowledge corpus yet (fail-closed).",
+      "citations": [],
+      "routing": {
+        "domain": "PMO",
+        "intent": "project_policy",
+        "domain_confidence": 0.8931,
+        "intent_confidence": 0.8004,
+        "source": "Policy",
+        "response_type": "extractive_qa",
+        "corpus_scopes_used": [],
+        "reason": "Policy intent 'project_policy' has no indexed corpus scopes (fail-closed).",
+        "top_intents": [
+          {
+            "intent": "project_policy",
+            "confidence": 0.8004
+          },
+          {
+            "intent": "project_details",
+            "confidence": 0.0659
+          },
+          {
+            "intent": "handbook_query",
+            "confidence": 0.0172
+          }
+        ]
+      },
+      "timings_ms": {
+        "classify_ms": 14.64,
+        "retrieve_ms": 0.0,
+        "rerank_ms": 0.0,
+        "qa_ms": 0.0,
+        "total_ms": 14.68
+      },
+      "passed": true
+    },
+    {
+      "id": "fail-reimbursement-policy-01",
+      "query": "What is the reimbursement policy for internet expenses?",
+      "answer": "This policy topic is not available in the indexed knowledge corpus yet (fail-closed).",
+      "citations": [],
+      "routing": {
+        "domain": "Finance",
+        "intent": "reimbursement_policy",
+        "domain_confidence": 0.9215,
+        "intent_confidence": 0.8182,
+        "source": "Policy",
+        "response_type": "extractive_qa",
+        "corpus_scopes_used": [],
+        "reason": "Policy intent 'reimbursement_policy' has no indexed corpus scopes (fail-closed).",
+        "top_intents": [
+          {
+            "intent": "reimbursement_policy",
+            "confidence": 0.8182
+          },
+          {
+            "intent": "reimbursement_status",
+            "confidence": 0.0306
+          },
+          {
+            "intent": "insurance_policy",
+            "confidence": 0.0233
+          }
+        ]
+      },
+      "timings_ms": {
+        "classify_ms": 15.78,
+        "retrieve_ms": 0.0,
+        "rerank_ms": 0.0,
+        "qa_ms": 0.0,
+        "total_ms": 15.82
+      },
+      "passed": true
+    }
+  ]
+}

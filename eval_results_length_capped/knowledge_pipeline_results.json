@@ -1,0 +1,2727 @@
+{
+  "summary": {
+    "total": 22,
+    "n_pass": 21,
+    "pass_rate": 0.9545454545454546,
+    "n_reject_expected": 3,
+    "n_reject_expected_and_correct": 3,
+    "n_fail_closed_expected": 2,
+    "n_fail_closed_expected_and_correct": 2,
+    "n_policy_expected": 17,
+    "n_policy_expected_and_correct": 16,
+    "avg_total_latency_ms": 553.205,
+    "avg_classify_ms": 19.518181818181816,
+    "avg_retrieve_ms": 19.053636363636365,
+    "avg_rerank_ms": 263.71636363636367,
+    "avg_qa_ms": 250.7618181818182,
+    "avg_top1_vector_score": 0.6393375,
+    "avg_top1_rerank_score": 5.60685625,
+    "avg_qa_score": 0.48785,
+    "pipeline": "length_capped",
+    "limits": {
+      "max_query_chars": 500,
+      "max_seq_len": 384,
+      "max_answer_len": 64,
+      "max_answer_chars_capped": 300
+    }
+  },
+  "records": [
+    {
+      "id": "hr-01",
+      "category": "HR leave",
+      "query": "How many weeks of maternity leave am I entitled to?",
+      "entities": null,
+      "note": "Should route to hr_handbook and extract '26 weeks'.",
+      "expected_route": "policy",
+      "expected_scopes": [
+        "hr_handbook"
+      ],
+      "actual_route": "policy",
+      "actual_scopes": [
+        "hr_handbook"
+      ],
+      "route_pass": true,
+      "scope_pass": true,
+      "overall_pass": true,
+      "domain": "HR",
+      "intent": "leave_policy",
+      "domain_confidence": 0.9192,
+      "intent_confidence": 0.6944,
+      "policy_gate_source": "Policy",
+      "reason": "Policy intent with resolved corpus scopes",
+      "message": null,
+      "answer_chars": 10,
+      "pipeline": "length_capped",
+      "top_retrieved": [
+        {
+          "chunk_id": "employee_handbook-001",
+          "document_title": "Employee Handbook",
+          "vector_rank": 1,
+          "vector_score": 0.7097
+        },
+        {
+          "chunk_id": "employee_handbook-002",
+          "document_title": "Employee Handbook",
+          "vector_rank": 2,
+          "vector_score": 0.5249
+        },
+        {
+          "chunk_id": "employee_handbook-005",
+          "document_title": "Employee Handbook",
+          "vector_rank": 3,
+          "vector_score": 0.396
+        },
+        {
+          "chunk_id": "employee_handbook-003",
+          "document_title": "Employee Handbook",
+          "vector_rank": 4,
+          "vector_score": 0.3669
+        },
+        {
+          "chunk_id": "employee_handbook-000",
+          "document_title": "Employee Handbook",
+          "vector_rank": 5,
+          "vector_score": 0.2561
+        },
+        {
+          "chunk_id": "employee_handbook-004",
+          "document_title": "Employee Handbook",
+          "vector_rank": 6,
+          "vector_score": 0.1103
+        },
+        {
+          "chunk_id": "employee_handbook-006",
+          "document_title": "Employee Handbook",
+          "vector_rank": 7,
+          "vector_score": 0.1036
+        },
+        {
+          "chunk_id": "employee_handbook-007",
+          "document_title": "Employee Handbook",
+          "vector_rank": 8,
+          "vector_score": 0.1008
+        },
+        {
+          "chunk_id": "employee_handbook-009",
+          "document_title": "Employee Handbook",
+          "vector_rank": 9,
+          "vector_score": 0.0958
+        },
+        {
+          "chunk_id": "employee_handbook-008",
+          "document_title": "Employee Handbook",
+          "vector_rank": 10,
+          "vector_score": 0.0472
+        }
+      ],
+      "reranked": [
+        {
+          "chunk_id": "employee_handbook-001",
+          "document_title": "Employee Handbook",
+          "vector_rank": 1,
+          "rerank_rank": 1,
+          "rerank_score": 7.471
+        },
+        {
+          "chunk_id": "employee_handbook-003",
+          "document_title": "Employee Handbook",
+          "vector_rank": 4,
+          "rerank_rank": 2,
+          "rerank_score": -1.2123
+        },
+        {
+          "chunk_id": "employee_handbook-002",
+          "document_title": "Employee Handbook",
+          "vector_rank": 2,
+          "rerank_rank": 3,
+          "rerank_score": -1.5463
+        },
+        {
+          "chunk_id": "employee_handbook-005",
+          "document_title": "Employee Handbook",
+          "vector_rank": 3,
+          "rerank_rank": 4,
+          "rerank_score": -7.674
+        },
+        {
+          "chunk_id": "employee_handbook-004",
+          "document_title": "Employee Handbook",
+          "vector_rank": 6,
+          "rerank_rank": 5,
+          "rerank_score": -9.317
+        }
+      ],
+      "answer": "twenty-six",
+      "answer_score": 0.4857,
+      "qa_source_chunk_id": "employee_handbook-001",
+      "confidentiality_withheld": false,
+      "citations": [
+        {
+          "document_title": "Employee Handbook",
+          "source_path": "HR/employee_handbook.txt",
+          "chunk_id": "employee_handbook-001",
+          "vector_rank": 1,
+          "vector_score": 0.7097,
+          "rerank_rank": 1,
+          "rerank_score": 7.471,
+          "excerpt": "Maternity Leave: Eligible female employees are entitled to twenty-six (26) weeks of paid maternity leave in line with the Maternity Benefit Act. Of these, up to eight weeks may be taken before the expected delivery date and the remaining weeks after delivery. Employees must submi"
+        }
+      ],
+      "timings_ms": {
+        "classify_ms": 92.77,
+        "retrieve_ms": 57.76,
+        "rerank_ms": 368.02,
+        "qa_ms": 430.8,
+        "total_ms": 949.58
+      },
+      "answer_within_cap": true
+    },
+    {
+      "id": "hr-02",
+      "category": "HR leave",
+      "query": "What is the minimum notice period required if I resign?",
+      "entities": null,
+      "note": "Should route to hr_handbook (offboarding section).",
+      "expected_route": "policy",
+      "expected_scopes": [
+        "hr_handbook"
+      ],
+      "actual_route": "policy",
+      "actual_scopes": [
+        "hr_handbook"
+      ],
+      "route_pass": true,
+      "scope_pass": true,
+      "overall_pass": true,
+      "domain": "HR",
+      "intent": "offboarding",
+      "domain_confidence": 0.8829,
+      "intent_confidence": 0.7688,
+      "policy_gate_source": "Policy",
+      "reason": "Policy intent with resolved corpus scopes",
+      "message": null,
+      "answer_chars": 25,
+      "pipeline": "length_capped",
+      "top_retrieved": [
+        {
+          "chunk_id": "employee_handbook-005",
+          "document_title": "Employee Handbook",
+          "vector_rank": 1,
+          "vector_score": 0.7017
+        },
+        {
+          "chunk_id": "employee_handbook-002",
+          "document_title": "Employee Handbook",
+          "vector_rank": 2,
+          "vector_score": 0.4963
+        },
+        {
+          "chunk_id": "employee_handbook-003",
+          "document_title": "Employee Handbook",
+          "vector_rank": 3,
+          "vector_score": 0.4117
+        },
+        {
+          "chunk_id": "employee_handbook-001",
+          "document_title": "Employee Handbook",
+          "vector_rank": 4,
+          "vector_score": 0.3799
+        },
+        {
+          "chunk_id": "employee_handbook-004",
+          "document_title": "Employee Handbook",
+          "vector_rank": 5,
+          "vector_score": 0.3082
+        },
+        {
+          "chunk_id": "employee_handbook-000",
+          "document_title": "Employee Handbook",
+          "vector_rank": 6,
+          "vector_score": 0.2638
+        },
+        {
+          "chunk_id": "employee_handbook-009",
+          "document_title": "Employee Handbook",
+          "vector_rank": 7,
+          "vector_score": 0.1847
+        },
+        {
+          "chunk_id": "employee_handbook-006",
+          "document_title": "Employee Handbook",
+          "vector_rank": 8,
+          "vector_score": 0.1565
+        },
+        {
+          "chunk_id": "employee_handbook-008",
+          "document_title": "Employee Handbook",
+          "vector_rank": 9,
+          "vector_score": 0.1218
+        },
+        {
+          "chunk_id": "employee_handbook-007",
+          "document_title": "Employee Handbook",
+          "vector_rank": 10,
+          "vector_score": 0.1206
+        }
+      ],
+      "reranked": [
+        {
+          "chunk_id": "employee_handbook-005",
+          "document_title": "Employee Handbook",
+          "vector_rank": 1,
+          "rerank_rank": 1,
+          "rerank_score": 7.2454
+        },
+        {
+          "chunk_id": "employee_handbook-003",
+          "document_title": "Employee Handbook",
+          "vector_rank": 3,
+          "rerank_rank": 2,
+          "rerank_score": -6.5838
+        },
+        {
+          "chunk_id": "employee_handbook-001",
+          "document_title": "Employee Handbook",
+          "vector_rank": 4,
+          "rerank_rank": 3,
+          "rerank_score": -7.9315
+        },
+        {
+          "chunk_id": "employee_handbook-002",
+          "document_title": "Employee Handbook",
+          "vector_rank": 2,
+          "rerank_rank": 4,
+          "rerank_score": -8.9103
+        },
+        {
+          "chunk_id": "employee_handbook-004",
+          "document_title": "Employee Handbook",
+          "vector_rank": 5,
+          "rerank_rank": 5,
+          "rerank_score": -9.3595
+        }
+      ],
+      "answer": "thirty (30) calendar days",
+      "answer_score": 0.9346,
+      "qa_source_chunk_id": "employee_handbook-005",
+      "confidentiality_withheld": false,
+      "citations": [
+        {
+          "document_title": "Employee Handbook",
+          "source_path": "HR/employee_handbook.txt",
+          "chunk_id": "employee_handbook-005",
+          "vector_rank": 1,
+          "vector_score": 0.7017,
+          "rerank_rank": 1,
+          "rerank_score": 7.2454,
+          "excerpt": "Resignation and Offboarding: Employees must submit a written resignation with a minimum notice period of thirty (30) calendar days, unless a longer period is specified in the individual employment contract (commonly sixty or ninety days for senior roles). Exit clearance requires "
+        }
+      ],
+      "timings_ms": {
+        "classify_ms": 17.25,
+        "retrieve_ms": 24.57,
+        "rerank_ms": 342.15,
+        "qa_ms": 397.37,
+        "total_ms": 781.66
+      },
+      "answer_within_cap": true
+    },
+    {
+      "id": "hr-03",
+      "category": "HR leave",
+      "query": "How many days of privilege leave do I accrue every year?",
+      "entities": null,
+      "note": "",
+      "expected_route": "policy",
+      "expected_scopes": [
+        "hr_handbook"
+      ],
+      "actual_route": "policy",
+      "actual_scopes": [
+        "hr_handbook"
+      ],
+      "route_pass": true,
+      "scope_pass": true,
+      "overall_pass": true,
+      "domain": "HR",
+      "intent": "leave_policy",
+      "domain_confidence": 0.8868,
+      "intent_confidence": 0.4324,
+      "policy_gate_source": "Policy",
+      "reason": "Policy intent with resolved corpus scopes",
+      "message": null,
+      "answer_chars": 8,
+      "pipeline": "length_capped",
+      "top_retrieved": [
+        {
+          "chunk_id": "employee_handbook-002",
+          "document_title": "Employee Handbook",
+          "vector_rank": 1,
+          "vector_score": 0.6711
+        },
+        {
+          "chunk_id": "employee_handbook-005",
+          "document_title": "Employee Handbook",
+          "vector_rank": 2,
+          "vector_score": 0.505
+        },
+        {
+          "chunk_id": "employee_handbook-003",
+          "document_title": "Employee Handbook",
+          "vector_rank": 3,
+          "vector_score": 0.3738
+        },
+        {
+          "chunk_id": "employee_handbook-001",
+          "document_title": "Employee Handbook",
+          "vector_rank": 4,
+          "vector_score": 0.3644
+        },
+        {
+          "chunk_id": "employee_handbook-004",
+          "document_title": "Employee Handbook",
+          "vector_rank": 5,
+          "vector_score": 0.2462
+        },
+        {
+          "chunk_id": "employee_handbook-000",
+          "document_title": "Employee Handbook",
+          "vector_rank": 6,
+          "vector_score": 0.2285
+        },
+        {
+          "chunk_id": "employee_handbook-007",
+          "document_title": "Employee Handbook",
+          "vector_rank": 7,
+          "vector_score": 0.1661
+        },
+        {
+          "chunk_id": "employee_handbook-006",
+          "document_title": "Employee Handbook",
+          "vector_rank": 8,
+          "vector_score": 0.1596
+        },
+        {
+          "chunk_id": "employee_handbook-008",
+          "document_title": "Employee Handbook",
+          "vector_rank": 9,
+          "vector_score": 0.1438
+        },
+        {
+          "chunk_id": "employee_handbook-009",
+          "document_title": "Employee Handbook",
+          "vector_rank": 10,
+          "vector_score": 0.0697
+        }
+      ],
+      "reranked": [
+        {
+          "chunk_id": "employee_handbook-002",
+          "document_title": "Employee Handbook",
+          "vector_rank": 1,
+          "rerank_rank": 1,
+          "rerank_score": 8.6912
+        },
+        {
+          "chunk_id": "employee_handbook-003",
+          "document_title": "Employee Handbook",
+          "vector_rank": 3,
+          "rerank_rank": 2,
+          "rerank_score": 4.6653
+        },
+        {
+          "chunk_id": "employee_handbook-001",
+          "document_title": "Employee Handbook",
+          "vector_rank": 4,
+          "rerank_rank": 3,
+          "rerank_score": 1.2337
+        },
+        {
+          "chunk_id": "employee_handbook-005",
+          "document_title": "Employee Handbook",
+          "vector_rank": 2,
+          "rerank_rank": 4,
+          "rerank_score": -5.1351
+        },
+        {
+          "chunk_id": "employee_handbook-004",
+          "document_title": "Employee Handbook",
+          "vector_rank": 5,
+          "rerank_rank": 5,
+          "rerank_score": -8.1667
+        }
+      ],
+      "answer": "eighteen",
+      "answer_score": 0.555,
+      "qa_source_chunk_id": "employee_handbook-002",
+      "confidentiality_withheld": false,
+      "citations": [
+        {
+          "document_title": "Employee Handbook",
+          "source_path": "HR/employee_handbook.txt",
+          "chunk_id": "employee_handbook-002",
+          "vector_rank": 1,
+          "vector_score": 0.6711,
+          "rerank_rank": 1,
+          "rerank_score": 8.6912,
+          "excerpt": "Annual Privilege Leave (PL): Full-time employees accrue eighteen (18) days of privilege leave per calendar year, credited at 1.5 days per completed month of service. Leave must be applied through the HRMS portal at least three working days before the intended start date and appro"
+        }
+      ],
+      "timings_ms": {
+        "classify_ms": 17.82,
+        "retrieve_ms": 25.66,
+        "rerank_ms": 351.42,
+        "qa_ms": 418.25,
+        "total_ms": 813.34
+      },
+      "answer_within_cap": true
+    },
+    {
+      "id": "hr-04",
+      "category": "HR handbook",
+      "query": "What happens on day one of new employee onboarding?",
+      "entities": null,
+      "note": "",
+      "expected_route": "policy",
+      "expected_scopes": [
+        "hr_handbook"
+      ],
+      "actual_route": "policy",
+      "actual_scopes": [
+        "hr_handbook"
+      ],
+      "route_pass": true,
+      "scope_pass": true,
+      "overall_pass": true,
+      "domain": "HR",
+      "intent": "onboarding",
+      "domain_confidence": 0.8326,
+      "intent_confidence": 0.9275,
+      "policy_gate_source": "Policy",
+      "reason": "Policy intent with resolved corpus scopes",
+      "message": null,
+      "answer_chars": 179,
+      "pipeline": "length_capped",
+      "top_retrieved": [
+        {
+          "chunk_id": "employee_handbook-004",
+          "document_title": "Employee Handbook",
+          "vector_rank": 1,
+          "vector_score": 0.4265
+        },
+        {
+          "chunk_id": "employee_handbook-000",
+          "document_title": "Employee Handbook",
+          "vector_rank": 2,
+          "vector_score": 0.337
+        },
+        {
+          "chunk_id": "employee_handbook-005",
+          "document_title": "Employee Handbook",
+          "vector_rank": 3,
+          "vector_score": 0.3204
+        },
+        {
+          "chunk_id": "employee_handbook-002",
+          "document_title": "Employee Handbook",
+          "vector_rank": 4,
+          "vector_score": 0.2633
+        },
+        {
+          "chunk_id": "employee_handbook-006",
+          "document_title": "Employee Handbook",
+          "vector_rank": 5,
+          "vector_score": 0.2474
+        },
+        {
+          "chunk_id": "employee_handbook-007",
+          "document_title": "Employee Handbook",
+          "vector_rank": 6,
+          "vector_score": 0.2336
+        },
+        {
+          "chunk_id": "employee_handbook-008",
+          "document_title": "Employee Handbook",
+          "vector_rank": 7,
+          "vector_score": 0.2323
+        },
+        {
+          "chunk_id": "employee_handbook-009",
+          "document_title": "Employee Handbook",
+          "vector_rank": 8,
+          "vector_score": 0.1992
+        },
+        {
+          "chunk_id": "employee_handbook-001",
+          "document_title": "Employee Handbook",
+          "vector_rank": 9,
+          "vector_score": 0.1397
+        },
+        {
+          "chunk_id": "employee_handbook-003",
+          "document_title": "Employee Handbook",
+          "vector_rank": 10,
+          "vector_score": 0.1256
+        }
+      ],
+      "reranked": [
+        {
+          "chunk_id": "employee_handbook-004",
+          "document_title": "Employee Handbook",
+          "vector_rank": 1,
+          "rerank_rank": 1,
+          "rerank_score": 7.5028
+        },
+        {
+          "chunk_id": "employee_handbook-005",
+          "document_title": "Employee Handbook",
+          "vector_rank": 3,
+          "rerank_rank": 2,
+          "rerank_score": -6.891
+        },
+        {
+          "chunk_id": "employee_handbook-003",
+          "document_title": "Employee Handbook",
+          "vector_rank": 10,
+          "rerank_rank": 3,
+          "rerank_score": -9.6844
+        },
+        {
+          "chunk_id": "employee_handbook-001",
+          "document_title": "Employee Handbook",
+          "vector_rank": 9,
+          "rerank_rank": 4,
+          "rerank_score": -9.8747
+        },
+        {
+          "chunk_id": "employee_handbook-002",
+          "document_title": "Employee Handbook",
+          "vector_rank": 4,
+          "rerank_rank": 5,
+          "rerank_score": -10.2318
+        }
+      ],
+      "answer": "complete identity verification, receive a laptop and access credentials, and attend a mandatory orientation session covering the code of conduct and information security awareness",
+      "answer_score": 0.2876,
+      "qa_source_chunk_id": "employee_handbook-004",
+      "confidentiality_withheld": false,
+      "citations": [
+        {
+          "document_title": "Employee Handbook",
+          "source_path": "HR/employee_handbook.txt",
+          "chunk_id": "employee_handbook-004",
+          "vector_rank": 1,
+          "vector_score": 0.4265,
+          "rerank_rank": 1,
+          "rerank_score": 7.5028,
+          "excerpt": "New Hire Onboarding: On day one, new employees complete identity verification, receive a laptop and access credentials, and attend a mandatory orientation session covering the code of conduct and information security awareness. The HR buddy program assigns a peer mentor for the f"
+        }
+      ],
+      "timings_ms": {
+        "classify_ms": 16.91,
+        "retrieve_ms": 23.41,
+        "rerank_ms": 359.16,
+        "qa_ms": 382.74,
+        "total_ms": 782.47
+      },
+      "answer_within_cap": true
+    },
+    {
+      "id": "hr-05",
+      "category": "HR handbook",
+      "query": "How long is the probation period for new hires before confirmation?",
+      "entities": null,
+      "note": "",
+      "expected_route": "policy",
+      "expected_scopes": [
+        "hr_handbook"
+      ],
+      "actual_route": "policy",
+      "actual_scopes": [
+        "hr_handbook"
+      ],
+      "route_pass": true,
+      "scope_pass": true,
+      "overall_pass": true,
+      "domain": "HR",
+      "intent": "onboarding",
+      "domain_confidence": 0.8102,
+      "intent_confidence": 0.8701,
+      "policy_gate_source": "Policy",
+      "reason": "Policy intent with resolved corpus scopes",
+      "message": null,
+      "answer_chars": 10,
+      "pipeline": "length_capped",
+      "top_retrieved": [
+        {
+          "chunk_id": "employee_handbook-004",
+          "document_title": "Employee Handbook",
+          "vector_rank": 1,
+          "vector_score": 0.6849
+        },
+        {
+          "chunk_id": "employee_handbook-005",
+          "document_title": "Employee Handbook",
+          "vector_rank": 2,
+          "vector_score": 0.4473
+        },
+        {
+          "chunk_id": "employee_handbook-001",
+          "document_title": "Employee Handbook",
+          "vector_rank": 3,
+          "vector_score": 0.3655
+        },
+        {
+          "chunk_id": "employee_handbook-002",
+          "document_title": "Employee Handbook",
+          "vector_rank": 4,
+          "vector_score": 0.3079
+        },
+        {
+          "chunk_id": "employee_handbook-003",
+          "document_title": "Employee Handbook",
+          "vector_rank": 5,
+          "vector_score": 0.2663
+        },
+        {
+          "chunk_id": "employee_handbook-006",
+          "document_title": "Employee Handbook",
+          "vector_rank": 6,
+          "vector_score": 0.2567
+        },
+        {
+          "chunk_id": "employee_handbook-000",
+          "document_title": "Employee Handbook",
+          "vector_rank": 7,
+          "vector_score": 0.2078
+        },
+        {
+          "chunk_id": "employee_handbook-007",
+          "document_title": "Employee Handbook",
+          "vector_rank": 8,
+          "vector_score": 0.1285
+        },
+        {
+          "chunk_id": "employee_handbook-008",
+          "document_title": "Employee Handbook",
+          "vector_rank": 9,
+          "vector_score": 0.0977
+        },
+        {
+          "chunk_id": "employee_handbook-009",
+          "document_title": "Employee Handbook",
+          "vector_rank": 10,
+          "vector_score": 0.0633
+        }
+      ],
+      "reranked": [
+        {
+          "chunk_id": "employee_handbook-004",
+          "document_title": "Employee Handbook",
+          "vector_rank": 1,
+          "rerank_rank": 1,
+          "rerank_score": 7.7744
+        },
+        {
+          "chunk_id": "employee_handbook-005",
+          "document_title": "Employee Handbook",
+          "vector_rank": 2,
+          "rerank_rank": 2,
+          "rerank_score": -3.268
+        },
+        {
+          "chunk_id": "employee_handbook-001",
+          "document_title": "Employee Handbook",
+          "vector_rank": 3,
+          "rerank_rank": 3,
+          "rerank_score": -4.7779
+        },
+        {
+          "chunk_id": "employee_handbook-002",
+          "document_title": "Employee Handbook",
+          "vector_rank": 4,
+          "rerank_rank": 4,
+          "rerank_score": -7.1548
+        },
+        {
+          "chunk_id": "employee_handbook-003",
+          "document_title": "Employee Handbook",
+          "vector_rank": 5,
+          "rerank_rank": 5,
+          "rerank_score": -7.747
+        }
+      ],
+      "answer": "six months",
+      "answer_score": 0.9098,
+      "qa_source_chunk_id": "employee_handbook-004",
+      "confidentiality_withheld": false,
+      "citations": [
+        {
+          "document_title": "Employee Handbook",
+          "source_path": "HR/employee_handbook.txt",
+          "chunk_id": "employee_handbook-004",
+          "vector_rank": 1,
+          "vector_score": 0.6849,
+          "rerank_rank": 1,
+          "rerank_score": 7.7744,
+          "excerpt": "New Hire Onboarding: On day one, new employees complete identity verification, receive a laptop and access credentials, and attend a mandatory orientation session covering the code of conduct and information security awareness. The HR buddy program assigns a peer mentor for the f"
+        }
+      ],
+      "timings_ms": {
+        "classify_ms": 18.76,
+        "retrieve_ms": 23.6,
+        "rerank_ms": 353.84,
+        "qa_ms": 399.48,
+        "total_ms": 795.86
+      },
+      "answer_within_cap": true
+    },
+    {
+      "id": "hr-06",
+      "category": "HR travel",
+      "query": "What is the per diem allowance for domestic business travel?",
+      "entities": null,
+      "note": "travel_policy intent -> hr_handbook per corpus_scopes.yaml.",
+      "expected_route": "policy",
+      "expected_scopes": [
+        "hr_handbook"
+      ],
+      "actual_route": "policy",
+      "actual_scopes": [
+        "hr_handbook"
+      ],
+      "route_pass": true,
+      "scope_pass": true,
+      "overall_pass": true,
+      "domain": "Administration",
+      "intent": "travel_policy",
+      "domain_confidence": 0.7641,
+      "intent_confidence": 0.7778,
+      "policy_gate_source": "Policy",
+      "reason": "Policy intent with resolved corpus scopes",
+      "message": null,
+      "answer_chars": 17,
+      "pipeline": "length_capped",
+      "top_retrieved": [
+        {
+          "chunk_id": "employee_handbook-007",
+          "document_title": "Employee Handbook",
+          "vector_rank": 1,
+          "vector_score": 0.6548
+        },
+        {
+          "chunk_id": "employee_handbook-000",
+          "document_title": "Employee Handbook",
+          "vector_rank": 2,
+          "vector_score": 0.3223
+        },
+        {
+          "chunk_id": "employee_handbook-002",
+          "document_title": "Employee Handbook",
+          "vector_rank": 3,
+          "vector_score": 0.2972
+        },
+        {
+          "chunk_id": "employee_handbook-008",
+          "document_title": "Employee Handbook",
+          "vector_rank": 4,
+          "vector_score": 0.204
+        },
+        {
+          "chunk_id": "employee_handbook-005",
+          "document_title": "Employee Handbook",
+          "vector_rank": 5,
+          "vector_score": 0.1939
+        },
+        {
+          "chunk_id": "employee_handbook-009",
+          "document_title": "Employee Handbook",
+          "vector_rank": 6,
+          "vector_score": 0.1862
+        },
+        {
+          "chunk_id": "employee_handbook-003",
+          "document_title": "Employee Handbook",
+          "vector_rank": 7,
+          "vector_score": 0.1492
+        },
+        {
+          "chunk_id": "employee_handbook-006",
+          "document_title": "Employee Handbook",
+          "vector_rank": 8,
+          "vector_score": 0.1287
+        },
+        {
+          "chunk_id": "employee_handbook-001",
+          "document_title": "Employee Handbook",
+          "vector_rank": 9,
+          "vector_score": 0.0304
+        },
+        {
+          "chunk_id": "employee_handbook-004",
+          "document_title": "Employee Handbook",
+          "vector_rank": 10,
+          "vector_score": 0.0001
+        }
+      ],
+      "reranked": [
+        {
+          "chunk_id": "employee_handbook-007",
+          "document_title": "Employee Handbook",
+          "vector_rank": 1,
+          "rerank_rank": 1,
+          "rerank_score": 6.2195
+        },
+        {
+          "chunk_id": "employee_handbook-002",
+          "document_title": "Employee Handbook",
+          "vector_rank": 3,
+          "rerank_rank": 2,
+          "rerank_score": -10.0077
+        },
+        {
+          "chunk_id": "employee_handbook-003",
+          "document_title": "Employee Handbook",
+          "vector_rank": 7,
+          "rerank_rank": 3,
+          "rerank_score": -10.7879
+        },
+        {
+          "chunk_id": "employee_handbook-001",
+          "document_title": "Employee Handbook",
+          "vector_rank": 9,
+          "rerank_rank": 4,
+          "rerank_score": -11.0162
+        },
+        {
+          "chunk_id": "employee_handbook-004",
+          "document_title": "Employee Handbook",
+          "vector_rank": 10,
+          "rerank_rank": 5,
+          "rerank_score": -11.2419
+        }
+      ],
+      "answer": "INR 1,500 per day",
+      "answer_score": 0.7176,
+      "qa_source_chunk_id": "employee_handbook-007",
+      "confidentiality_withheld": false,
+      "citations": [
+        {
+          "document_title": "Employee Handbook",
+          "source_path": "HR/employee_handbook.txt",
+          "chunk_id": "employee_handbook-007",
+          "vector_rank": 1,
+          "vector_score": 0.6548,
+          "rerank_rank": 1,
+          "rerank_score": 6.2195,
+          "excerpt": "Business Travel Policy: Domestic travel requires manager approval through the travel portal at least three business days in advance; international travel requires approval at least ten business days in advance along with a valid visa and travel insurance. Economy class is the def"
+        }
+      ],
+      "timings_ms": {
+        "classify_ms": 16.67,
+        "retrieve_ms": 24.23,
+        "rerank_ms": 356.89,
+        "qa_ms": 388.21,
+        "total_ms": 786.18
+      },
+      "answer_within_cap": true
+    },
+    {
+      "id": "it-01",
+      "category": "IT/ISMS security",
+      "query": "What is the minimum password length required by the security policy?",
+      "entities": null,
+      "note": "",
+      "expected_route": "policy",
+      "expected_scopes": [
+        "it_isms"
+      ],
+      "actual_route": "policy",
+      "actual_scopes": [
+        "it_isms"
+      ],
+      "route_pass": true,
+      "scope_pass": true,
+      "overall_pass": true,
+      "domain": "IT",
+      "intent": "security_policy",
+      "domain_confidence": 0.9023,
+      "intent_confidence": 0.8108,
+      "policy_gate_source": "Policy",
+      "reason": "Policy intent with resolved corpus scopes",
+      "message": null,
+      "answer_chars": 31,
+      "pipeline": "length_capped",
+      "top_retrieved": [
+        {
+          "chunk_id": "corporate_information_security_policy-001",
+          "document_title": "Corporate Information Security Policy",
+          "vector_rank": 1,
+          "vector_score": 0.5424
+        },
+        {
+          "chunk_id": "isms_awareness_and_communication_plan-000",
+          "document_title": "Isms Awareness And Communication Plan",
+          "vector_rank": 2,
+          "vector_score": 0.4048
+        },
+        {
+          "chunk_id": "corporate_information_security_policy-000",
+          "document_title": "Corporate Information Security Policy",
+          "vector_rank": 3,
+          "vector_score": 0.3762
+        },
+        {
+          "chunk_id": "isms_policy_manual-003",
+          "document_title": "Isms Policy Manual",
+          "vector_rank": 4,
+          "vector_score": 0.3276
+        },
+        {
+          "chunk_id": "isms_awareness_and_communication_plan-002",
+          "document_title": "Isms Awareness And Communication Plan",
+          "vector_rank": 5,
+          "vector_score": 0.317
+        },
+        {
+          "chunk_id": "corporate_information_security_policy-003",
+          "document_title": "Corporate Information Security Policy",
+          "vector_rank": 6,
+          "vector_score": 0.3124
+        },
+        {
+          "chunk_id": "information_security_risk_management_standard-001",
+          "document_title": "Information Security Risk Management Standard",
+          "vector_rank": 7,
+          "vector_score": 0.3111
+        },
+        {
+          "chunk_id": "information_security_risk_management_standard-004",
+          "document_title": "Information Security Risk Management Standard",
+          "vector_rank": 8,
+          "vector_score": 0.306
+        },
+        {
+          "chunk_id": "isms_awareness_and_communication_plan-001",
+          "document_title": "Isms Awareness And Communication Plan",
+          "vector_rank": 9,
+          "vector_score": 0.2939
+        },
+        {
+          "chunk_id": "information_security_classification_standard-001",
+          "document_title": "Information Security Classification Standard",
+          "vector_rank": 10,
+          "vector_score": 0.2926
+        }
+      ],
+      "reranked": [
+        {
+          "chunk_id": "corporate_information_security_policy-001",
+          "document_title": "Corporate Information Security Policy",
+          "vector_rank": 1,
+          "rerank_rank": 1,
+          "rerank_score": -3.3514
+        },
+        {
+          "chunk_id": "isms_awareness_and_communication_plan-000",
+          "document_title": "Isms Awareness And Communication Plan",
+          "vector_rank": 2,
+          "rerank_rank": 2,
+          "rerank_score": -4.9854
+        },
+        {
+          "chunk_id": "corporate_information_security_policy-000",
+          "document_title": "Corporate Information Security Policy",
+          "vector_rank": 3,
+          "rerank_rank": 3,
+          "rerank_score": -7.4005
+        },
+        {
+          "chunk_id": "information_security_risk_management_standard-001",
+          "document_title": "Information Security Risk Management Standard",
+          "vector_rank": 7,
+          "rerank_rank": 4,
+          "rerank_score": -9.2959
+        },
+        {
+          "chunk_id": "isms_awareness_and_communication_plan-002",
+          "document_title": "Isms Awareness And Communication Plan",
+          "vector_rank": 5,
+          "rerank_rank": 5,
+          "rerank_score": -9.7059
+        }
+      ],
+      "answer": "at least twelve (12) characters",
+      "answer_score": 0.2685,
+      "qa_source_chunk_id": "corporate_information_security_policy-001",
+      "confidentiality_withheld": false,
+      "citations": [
+        {
+          "document_title": "Corporate Information Security Policy",
+          "source_path": "IT/ISMS/corporate_information_security_policy.txt",
+          "chunk_id": "corporate_information_security_policy-001",
+          "vector_rank": 1,
+          "vector_score": 0.5424,
+          "rerank_rank": 1,
+          "rerank_score": -3.3514,
+          "excerpt": "All employees must protect the confidentiality, integrity, and availability of company and client data at all times. Passwords must be at least twelve (12) characters, include a mix of upper case, lower case, numeric, and special characters, and must be changed every ninety (90) "
+        },
+        {
+          "document_title": "Isms Awareness And Communication Plan",
+          "source_path": "IT/ISMS/isms_awareness_and_communication_plan.txt",
+          "chunk_id": "isms_awareness_and_communication_plan-000",
+          "vector_rank": 2,
+          "vector_score": 0.4048,
+          "rerank_rank": 2,
+          "rerank_score": -4.9854,
+          "excerpt": "All employees must complete mandatory information security awareness training within fifteen (15) days of joining and must repeat the training annually thereafter. The training covers phishing recognition, password hygiene, data classification, incident reporting, and acceptable "
+        },
+        {
+          "document_title": "Information Security Risk Management Standard",
+          "source_path": "IT/ISMS/information_security_risk_management_standard.txt",
+          "chunk_id": "information_security_risk_management_standard-001",
+          "vector_rank": 7,
+          "vector_score": 0.3111,
+          "rerank_rank": 4,
+          "rerank_score": -9.2959,
+          "excerpt": "Each identified risk is rated Low, Medium, High, or Critical based on likelihood and impact using the standard 5x5 risk matrix. Residual risks rated High or Critical must have an approved treatment plan agreed within thirty (30) days of identification, with a named risk owner and"
+        }
+      ],
+      "timings_ms": {
+        "classify_ms": 15.15,
+        "retrieve_ms": 21.33,
+        "rerank_ms": 564.4,
+        "qa_ms": 302.16,
+        "total_ms": 903.23
+      },
+      "answer_within_cap": true
+    },
+    {
+      "id": "it-02",
+      "category": "IT/ISMS security",
+      "query": "How often must employees complete information security awareness training?",
+      "entities": null,
+      "note": "",
+      "expected_route": "policy",
+      "expected_scopes": [
+        "it_isms"
+      ],
+      "actual_route": "policy",
+      "actual_scopes": [
+        "it_isms"
+      ],
+      "route_pass": true,
+      "scope_pass": true,
+      "overall_pass": true,
+      "domain": "IT",
+      "intent": "security_policy",
+      "domain_confidence": 0.8224,
+      "intent_confidence": 0.7751,
+      "policy_gate_source": "Policy",
+      "reason": "Policy intent with resolved corpus scopes",
+      "message": null,
+      "answer_chars": 24,
+      "pipeline": "length_capped",
+      "top_retrieved": [
+        {
+          "chunk_id": "isms_awareness_and_communication_plan-000",
+          "document_title": "Isms Awareness And Communication Plan",
+          "vector_rank": 1,
+          "vector_score": 0.8679
+        },
+        {
+          "chunk_id": "isms_awareness_and_communication_plan-002",
+          "document_title": "Isms Awareness And Communication Plan",
+          "vector_rank": 2,
+          "vector_score": 0.6331
+        },
+        {
+          "chunk_id": "isms_awareness_and_communication_plan-001",
+          "document_title": "Isms Awareness And Communication Plan",
+          "vector_rank": 3,
+          "vector_score": 0.44
+        },
+        {
+          "chunk_id": "isms_awareness_and_communication_plan-003",
+          "document_title": "Isms Awareness And Communication Plan",
+          "vector_rank": 4,
+          "vector_score": 0.4246
+        },
+        {
+          "chunk_id": "corporate_information_security_policy-001",
+          "document_title": "Corporate Information Security Policy",
+          "vector_rank": 5,
+          "vector_score": 0.4076
+        },
+        {
+          "chunk_id": "information_security_risk_management_standard-000",
+          "document_title": "Information Security Risk Management Standard",
+          "vector_rank": 6,
+          "vector_score": 0.381
+        },
+        {
+          "chunk_id": "corporate_information_security_policy-005",
+          "document_title": "Corporate Information Security Policy",
+          "vector_rank": 7,
+          "vector_score": 0.3705
+        },
+        {
+          "chunk_id": "isms_documentation_management_standard-003",
+          "document_title": "Isms Documentation Management Standard",
+          "vector_rank": 8,
+          "vector_score": 0.346
+        },
+        {
+          "chunk_id": "information_security_risk_management_standard-001",
+          "document_title": "Information Security Risk Management Standard",
+          "vector_rank": 9,
+          "vector_score": 0.3431
+        },
+        {
+          "chunk_id": "corporate_information_security_policy-000",
+          "document_title": "Corporate Information Security Policy",
+          "vector_rank": 10,
+          "vector_score": 0.3429
+        }
+      ],
+      "reranked": [
+        {
+          "chunk_id": "isms_awareness_and_communication_plan-000",
+          "document_title": "Isms Awareness And Communication Plan",
+          "vector_rank": 1,
+          "rerank_rank": 1,
+          "rerank_score": 10.3609
+        },
+        {
+          "chunk_id": "isms_awareness_and_communication_plan-002",
+          "document_title": "Isms Awareness And Communication Plan",
+          "vector_rank": 2,
+          "rerank_rank": 2,
+          "rerank_score": 4.7102
+        },
+        {
+          "chunk_id": "corporate_information_security_policy-001",
+          "document_title": "Corporate Information Security Policy",
+          "vector_rank": 5,
+          "rerank_rank": 3,
+          "rerank_score": 0.2643
+        },
+        {
+          "chunk_id": "information_security_risk_management_standard-001",
+          "document_title": "Information Security Risk Management Standard",
+          "vector_rank": 9,
+          "rerank_rank": 4,
+          "rerank_score": -1.5643
+        },
+        {
+          "chunk_id": "isms_awareness_and_communication_plan-001",
+          "document_title": "Isms Awareness And Communication Plan",
+          "vector_rank": 3,
+          "rerank_rank": 5,
+          "rerank_score": -1.8395
+        }
+      ],
+      "answer": "within fifteen (15) days",
+      "answer_score": 0.497,
+      "qa_source_chunk_id": "isms_awareness_and_communication_plan-000",
+      "confidentiality_withheld": false,
+      "citations": [
+        {
+          "document_title": "Isms Awareness And Communication Plan",
+          "source_path": "IT/ISMS/isms_awareness_and_communication_plan.txt",
+          "chunk_id": "isms_awareness_and_communication_plan-000",
+          "vector_rank": 1,
+          "vector_score": 0.8679,
+          "rerank_rank": 1,
+          "rerank_score": 10.3609,
+          "excerpt": "All employees must complete mandatory information security awareness training within fifteen (15) days of joining and must repeat the training annually thereafter. The training covers phishing recognition, password hygiene, data classification, incident reporting, and acceptable "
+        },
+        {
+          "document_title": "Corporate Information Security Policy",
+          "source_path": "IT/ISMS/corporate_information_security_policy.txt",
+          "chunk_id": "corporate_information_security_policy-001",
+          "vector_rank": 5,
+          "vector_score": 0.4076,
+          "rerank_rank": 3,
+          "rerank_score": 0.2643,
+          "excerpt": "All employees must protect the confidentiality, integrity, and availability of company and client data at all times. Passwords must be at least twelve (12) characters, include a mix of upper case, lower case, numeric, and special characters, and must be changed every ninety (90) "
+        },
+        {
+          "document_title": "Information Security Risk Management Standard",
+          "source_path": "IT/ISMS/information_security_risk_management_standard.txt",
+          "chunk_id": "information_security_risk_management_standard-001",
+          "vector_rank": 9,
+          "vector_score": 0.3431,
+          "rerank_rank": 4,
+          "rerank_score": -1.5643,
+          "excerpt": "Each identified risk is rated Low, Medium, High, or Critical based on likelihood and impact using the standard 5x5 risk matrix. Residual risks rated High or Critical must have an approved treatment plan agreed within thirty (30) days of identification, with a named risk owner and"
+        }
+      ],
+      "timings_ms": {
+        "classify_ms": 15.51,
+        "retrieve_ms": 25.19,
+        "rerank_ms": 536.35,
+        "qa_ms": 297.73,
+        "total_ms": 874.96
+      },
+      "answer_within_cap": true
+    },
+    {
+      "id": "it-03",
+      "category": "IT/ISMS security",
+      "query": "How is company data classified under the information security standard?",
+      "entities": null,
+      "note": "",
+      "expected_route": "policy",
+      "expected_scopes": [
+        "it_isms"
+      ],
+      "actual_route": "policy",
+      "actual_scopes": [
+        "it_isms"
+      ],
+      "route_pass": true,
+      "scope_pass": true,
+      "overall_pass": true,
+      "domain": "IT",
+      "intent": "security_policy",
+      "domain_confidence": 0.7891,
+      "intent_confidence": 0.8503,
+      "policy_gate_source": "Policy",
+      "reason": "Policy intent with resolved corpus scopes",
+      "message": null,
+      "answer_chars": 10,
+      "pipeline": "length_capped",
+      "top_retrieved": [
+        {
+          "chunk_id": "corporate_information_security_policy-000",
+          "document_title": "Corporate Information Security Policy",
+          "vector_rank": 1,
+          "vector_score": 0.6319
+        },
+        {
+          "chunk_id": "information_security_classification_standard-000",
+          "document_title": "Information Security Classification Standard",
+          "vector_rank": 2,
+          "vector_score": 0.5861
+        },
+        {
+          "chunk_id": "information_security_risk_management_standard-004",
+          "document_title": "Information Security Risk Management Standard",
+          "vector_rank": 3,
+          "vector_score": 0.5294
+        },
+        {
+          "chunk_id": "information_security_risk_management_standard-000",
+          "document_title": "Information Security Risk Management Standard",
+          "vector_rank": 4,
+          "vector_score": 0.517
+        },
+        {
+          "chunk_id": "information_security_classification_standard-004",
+          "document_title": "Information Security Classification Standard",
+          "vector_rank": 5,
+          "vector_score": 0.4999
+        },
+        {
+          "chunk_id": "information_security_classification_standard-001",
+          "document_title": "Information Security Classification Standard",
+          "vector_rank": 6,
+          "vector_score": 0.4831
+        },
+        {
+          "chunk_id": "isms_policy_manual-000",
+          "document_title": "Isms Policy Manual",
+          "vector_rank": 7,
+          "vector_score": 0.4776
+        },
+        {
+          "chunk_id": "corporate_information_security_policy-002",
+          "document_title": "Corporate Information Security Policy",
+          "vector_rank": 8,
+          "vector_score": 0.4422
+        },
+        {
+          "chunk_id": "isms_awareness_and_communication_plan-000",
+          "document_title": "Isms Awareness And Communication Plan",
+          "vector_rank": 9,
+          "vector_score": 0.4178
+        },
+        {
+          "chunk_id": "isms_policy_manual-001",
+          "document_title": "Isms Policy Manual",
+          "vector_rank": 10,
+          "vector_score": 0.4171
+        }
+      ],
+      "reranked": [
+        {
+          "chunk_id": "information_security_classification_standard-000",
+          "document_title": "Information Security Classification Standard",
+          "vector_rank": 2,
+          "rerank_rank": 1,
+          "rerank_score": 2.1058
+        },
+        {
+          "chunk_id": "information_security_classification_standard-004",
+          "document_title": "Information Security Classification Standard",
+          "vector_rank": 5,
+          "rerank_rank": 2,
+          "rerank_score": 1.8742
+        },
+        {
+          "chunk_id": "isms_policy_manual-000",
+          "document_title": "Isms Policy Manual",
+          "vector_rank": 7,
+          "rerank_rank": 3,
+          "rerank_score": 1.4953
+        },
+        {
+          "chunk_id": "isms_awareness_and_communication_plan-000",
+          "document_title": "Isms Awareness And Communication Plan",
+          "vector_rank": 9,
+          "rerank_rank": 4,
+          "rerank_score": 0.6591
+        },
+        {
+          "chunk_id": "corporate_information_security_policy-000",
+          "document_title": "Corporate Information Security Policy",
+          "vector_rank": 1,
+          "rerank_rank": 5,
+          "rerank_score": 0.0648
+        }
+      ],
+      "answer": "Restricted",
+      "answer_score": 0.187,
+      "qa_source_chunk_id": "information_security_classification_standard-000",
+      "confidentiality_withheld": false,
+      "citations": [
+        {
+          "document_title": "Information Security Classification Standard",
+          "source_path": "IT/ISMS/information_security_classification_standard.txt",
+          "chunk_id": "information_security_classification_standard-000",
+          "vector_rank": 2,
+          "vector_score": 0.5861,
+          "rerank_rank": 1,
+          "rerank_score": 2.1058,
+          "excerpt": "Information at V2 Solutions is classified into four levels: Public, Internal, Confidential, and Restricted. Public information may be freely shared outside the company, such as published marketing material. Internal information is intended for employees only, such as internal pro"
+        },
+        {
+          "document_title": "Isms Policy Manual",
+          "source_path": "IT/ISMS/isms_policy_manual.txt",
+          "chunk_id": "isms_policy_manual-000",
+          "vector_rank": 7,
+          "vector_score": 0.4776,
+          "rerank_rank": 3,
+          "rerank_score": 1.4953,
+          "excerpt": "The Information Security Management System (ISMS) scope covers all V2 Solutions offices, remote workers, and any third party handling client data on the company's behalf. The ISMS is modeled on ISO/IEC 27001 control objectives, adapted to the company's size and risk profile."
+        },
+        {
+          "document_title": "Isms Awareness And Communication Plan",
+          "source_path": "IT/ISMS/isms_awareness_and_communication_plan.txt",
+          "chunk_id": "isms_awareness_and_communication_plan-000",
+          "vector_rank": 9,
+          "vector_score": 0.4178,
+          "rerank_rank": 4,
+          "rerank_score": 0.6591,
+          "excerpt": "All employees must complete mandatory information security awareness training within fifteen (15) days of joining and must repeat the training annually thereafter. The training covers phishing recognition, password hygiene, data classification, incident reporting, and acceptable "
+        },
+        {
+          "document_title": "Corporate Information Security Policy",
+          "source_path": "IT/ISMS/corporate_information_security_policy.txt",
+          "chunk_id": "corporate_information_security_policy-000",
+          "vector_rank": 1,
+          "vector_score": 0.6319,
+          "rerank_rank": 5,
+          "rerank_score": 0.0648,
+          "excerpt": "This Corporate Information Security Policy establishes the baseline controls that protect the confidentiality, integrity, and availability of V2 Solutions and client information across all offices, remote work locations, and third-party engagements. It applies to all employees, c"
+        }
+      ],
+      "timings_ms": {
+        "classify_ms": 14.2,
+        "retrieve_ms": 23.04,
+        "rerank_ms": 538.92,
+        "qa_ms": 273.56,
+        "total_ms": 849.94
+      },
+      "answer_within_cap": true
+    },
+    {
+      "id": "it-04",
+      "category": "IT/ISMS security",
+      "query": "What should I do immediately if I lose my company laptop?",
+      "entities": null,
+      "note": "",
+      "expected_route": "policy",
+      "expected_scopes": [
+        "it_isms"
+      ],
+      "actual_route": "reject",
+      "actual_scopes": [],
+      "route_pass": false,
+      "scope_pass": false,
+      "overall_pass": false,
+      "domain": "IT",
+      "intent": "asset_request",
+      "domain_confidence": 0.9031,
+      "intent_confidence": 0.8124,
+      "policy_gate_source": "API",
+      "reason": "Intent 'asset_request' is not a Policy/extractive_qa route (source=API). Not handled by knowledge path.",
+      "message": "Intent 'asset_request' is not a Policy/extractive_qa route (source=API). Not handled by knowledge path.",
+      "answer_chars": 0,
+      "pipeline": "length_capped",
+      "top_retrieved": [],
+      "reranked": [],
+      "answer": null,
+      "answer_score": null,
+      "qa_source_chunk_id": null,
+      "confidentiality_withheld": false,
+      "citations": [],
+      "timings_ms": {
+        "classify_ms": 17.82,
+        "retrieve_ms": 0.0,
+        "rerank_ms": 0.0,
+        "qa_ms": 0.0,
+        "total_ms": 17.85
+      },
+      "answer_within_cap": true
+    },
+    {
+      "id": "fin-01",
+      "category": "Finance insurance (accident)",
+      "query": "What is the sum insured under the Group Personal Accident policy?",
+      "entities": {
+        "insurance_type": "accident"
+      },
+      "note": "insurance_type slot should narrow finance_health_all -> finance_accident.",
+      "expected_route": "policy",
+      "expected_scopes": [
+        "finance_accident"
+      ],
+      "actual_route": "policy",
+      "actual_scopes": [
+        "finance_accident"
+      ],
+      "route_pass": true,
+      "scope_pass": true,
+      "overall_pass": true,
+      "domain": "Finance",
+      "intent": "insurance_policy",
+      "domain_confidence": 0.8423,
+      "intent_confidence": 0.686,
+      "policy_gate_source": "Policy",
+      "reason": "Policy intent with resolved corpus scopes",
+      "message": null,
+      "answer_chars": 26,
+      "pipeline": "length_capped",
+      "top_retrieved": [
+        {
+          "chunk_id": "gpa_renewal_policy-000",
+          "document_title": "Gpa Renewal Policy",
+          "vector_rank": 1,
+          "vector_score": 0.7469
+        },
+        {
+          "chunk_id": "gpa_renewal_policy-001",
+          "document_title": "Gpa Renewal Policy",
+          "vector_rank": 2,
+          "vector_score": 0.5386
+        },
+        {
+          "chunk_id": "gpa_renewal_policy-002",
+          "document_title": "Gpa Renewal Policy",
+          "vector_rank": 3,
+          "vector_score": 0.4016
+        },
+        {
+          "chunk_id": "gpa_renewal_policy-003",
+          "document_title": "Gpa Renewal Policy",
+          "vector_rank": 4,
+          "vector_score": 0.3792
+        },
+        {
+          "chunk_id": "gpa_renewal_policy-004",
+          "document_title": "Gpa Renewal Policy",
+          "vector_rank": 5,
+          "vector_score": 0.2327
+        }
+      ],
+      "reranked": [
+        {
+          "chunk_id": "gpa_renewal_policy-000",
+          "document_title": "Gpa Renewal Policy",
+          "vector_rank": 1,
+          "rerank_rank": 1,
+          "rerank_score": 9.4086
+        },
+        {
+          "chunk_id": "gpa_renewal_policy-001",
+          "document_title": "Gpa Renewal Policy",
+          "vector_rank": 2,
+          "rerank_rank": 2,
+          "rerank_score": -2.2446
+        },
+        {
+          "chunk_id": "gpa_renewal_policy-002",
+          "document_title": "Gpa Renewal Policy",
+          "vector_rank": 3,
+          "rerank_rank": 3,
+          "rerank_score": -8.2565
+        },
+        {
+          "chunk_id": "gpa_renewal_policy-003",
+          "document_title": "Gpa Renewal Policy",
+          "vector_rank": 4,
+          "rerank_rank": 4,
+          "rerank_score": -10.9411
+        },
+        {
+          "chunk_id": "gpa_renewal_policy-004",
+          "document_title": "Gpa Renewal Policy",
+          "vector_rank": 5,
+          "rerank_rank": 5,
+          "rerank_score": -11.1944
+        }
+      ],
+      "answer": "INR 10,00,000 per employee",
+      "answer_score": 0.6858,
+      "qa_source_chunk_id": "gpa_renewal_policy-000",
+      "confidentiality_withheld": false,
+      "citations": [
+        {
+          "document_title": "Gpa Renewal Policy",
+          "source_path": "Finance/Health Policies/Accident policy/gpa_renewal_policy.txt",
+          "chunk_id": "gpa_renewal_policy-000",
+          "vector_rank": 1,
+          "vector_score": 0.7469,
+          "rerank_rank": 1,
+          "rerank_score": 9.4086,
+          "excerpt": "The Group Personal Accident (GPA) policy covers all permanent employees of V2 Solutions with a sum insured of INR 10,00,000 per employee. Coverage includes accidental death, permanent total disability, permanent partial disability, and temporary total disability arising from an a"
+        }
+      ],
+      "timings_ms": {
+        "classify_ms": 16.17,
+        "retrieve_ms": 22.99,
+        "rerank_ms": 118.87,
+        "qa_ms": 291.85,
+        "total_ms": 450.06
+      },
+      "answer_within_cap": true
+    },
+    {
+      "id": "fin-02",
+      "category": "Finance insurance (mediclaim)",
+      "query": "How do I get pre-authorization for a cashless hospitalization claim?",
+      "entities": {
+        "insurance_type": "mediclaim"
+      },
+      "note": "",
+      "expected_route": "policy",
+      "expected_scopes": [
+        "finance_mediclaim"
+      ],
+      "actual_route": "policy",
+      "actual_scopes": [
+        "finance_mediclaim"
+      ],
+      "route_pass": true,
+      "scope_pass": true,
+      "overall_pass": true,
+      "domain": "Finance",
+      "intent": "claim_process",
+      "domain_confidence": 0.9384,
+      "intent_confidence": 0.727,
+      "policy_gate_source": "Policy",
+      "reason": "Policy intent with resolved corpus scopes",
+      "message": null,
+      "answer_chars": 95,
+      "pipeline": "length_capped",
+      "top_retrieved": [
+        {
+          "chunk_id": "volo_portal_claim_manual-000",
+          "document_title": "Volo Portal Claim Manual",
+          "vector_rank": 1,
+          "vector_score": 0.5197
+        },
+        {
+          "chunk_id": "volo_portal_claim_manual-004",
+          "document_title": "Volo Portal Claim Manual",
+          "vector_rank": 2,
+          "vector_score": 0.5079
+        },
+        {
+          "chunk_id": "group_mediclaim_policy-002",
+          "document_title": "Group Mediclaim Policy",
+          "vector_rank": 3,
+          "vector_score": 0.5048
+        },
+        {
+          "chunk_id": "volo_portal_claim_manual-001",
+          "document_title": "Volo Portal Claim Manual",
+          "vector_rank": 4,
+          "vector_score": 0.4322
+        },
+        {
+          "chunk_id": "group_mediclaim_policy-000",
+          "document_title": "Group Mediclaim Policy",
+          "vector_rank": 5,
+          "vector_score": 0.3837
+        },
+        {
+          "chunk_id": "volo_portal_claim_manual-003",
+          "document_title": "Volo Portal Claim Manual",
+          "vector_rank": 6,
+          "vector_score": 0.3619
+        },
+        {
+          "chunk_id": "group_mediclaim_policy-001",
+          "document_title": "Group Mediclaim Policy",
+          "vector_rank": 7,
+          "vector_score": 0.3195
+        },
+        {
+          "chunk_id": "volo_portal_claim_manual-002",
+          "document_title": "Volo Portal Claim Manual",
+          "vector_rank": 8,
+          "vector_score": 0.3143
+        },
+        {
+          "chunk_id": "group_mediclaim_policy-005",
+          "document_title": "Group Mediclaim Policy",
+          "vector_rank": 9,
+          "vector_score": 0.2819
+        },
+        {
+          "chunk_id": "group_mediclaim_policy-003",
+          "document_title": "Group Mediclaim Policy",
+          "vector_rank": 10,
+          "vector_score": 0.2472
+        }
+      ],
+      "reranked": [
+        {
+          "chunk_id": "volo_portal_claim_manual-000",
+          "document_title": "Volo Portal Claim Manual",
+          "vector_rank": 1,
+          "rerank_rank": 1,
+          "rerank_score": 3.5998
+        },
+        {
+          "chunk_id": "volo_portal_claim_manual-001",
+          "document_title": "Volo Portal Claim Manual",
+          "vector_rank": 4,
+          "rerank_rank": 2,
+          "rerank_score": 3.2165
+        },
+        {
+          "chunk_id": "volo_portal_claim_manual-004",
+          "document_title": "Volo Portal Claim Manual",
+          "vector_rank": 2,
+          "rerank_rank": 3,
+          "rerank_score": -3.3147
+        },
+        {
+          "chunk_id": "group_mediclaim_policy-002",
+          "document_title": "Group Mediclaim Policy",
+          "vector_rank": 3,
+          "rerank_rank": 4,
+          "rerank_score": -3.8577
+        },
+        {
+          "chunk_id": "volo_portal_claim_manual-002",
+          "document_title": "Volo Portal Claim Manual",
+          "vector_rank": 8,
+          "rerank_rank": 5,
+          "rerank_score": -9.6674
+        }
+      ],
+      "answer": "searchable within the Volo portal by city, pin code, or hospital name, and is refreshed monthly",
+      "answer_score": 0.2827,
+      "qa_source_chunk_id": "volo_portal_claim_manual-004",
+      "confidentiality_withheld": false,
+      "citations": [
+        {
+          "document_title": "Volo Portal Claim Manual",
+          "source_path": "Finance/Health Policies/Aditya Birla Health Insurance (Group Mediclaim)/volo_portal_claim_manual.txt",
+          "chunk_id": "volo_portal_claim_manual-000",
+          "vector_rank": 1,
+          "vector_score": 0.5197,
+          "rerank_rank": 1,
+          "rerank_score": 3.5998,
+          "excerpt": "For a planned (non-emergency) hospitalization, the employee or dependent must obtain pre-authorization through the Volo member portal or the hospital's TPA desk at least forty-eight (48) hours before the planned admission date. The pre-authorization request must include the treat"
+        },
+        {
+          "document_title": "Group Mediclaim Policy",
+          "source_path": "Finance/Health Policies/Aditya Birla Health Insurance (Group Mediclaim)/group_mediclaim_policy.txt",
+          "chunk_id": "group_mediclaim_policy-002",
+          "vector_rank": 3,
+          "vector_score": 0.5048,
+          "rerank_rank": 4,
+          "rerank_score": -3.8577,
+          "excerpt": "Cashless treatment is available at network hospitals listed on the Volo member portal. Room rent for a normal room is capped at 1% of the sum insured per day, and ICU charges are capped at 2% of the sum insured per day; charges above the cap are borne by the employee on a proport"
+        }
+      ],
+      "timings_ms": {
+        "classify_ms": 17.56,
+        "retrieve_ms": 25.88,
+        "rerank_ms": 199.37,
+        "qa_ms": 280.82,
+        "total_ms": 523.83
+      },
+      "answer_within_cap": true
+    },
+    {
+      "id": "fin-03",
+      "category": "Finance insurance (GTL)",
+      "query": "What is the life insurance cover amount under the Group Term Life policy?",
+      "entities": {
+        "insurance_type": "GTL"
+      },
+      "note": "",
+      "expected_route": "policy",
+      "expected_scopes": [
+        "finance_gtl"
+      ],
+      "actual_route": "policy",
+      "actual_scopes": [
+        "finance_gtl"
+      ],
+      "route_pass": true,
+      "scope_pass": true,
+      "overall_pass": true,
+      "domain": "Finance",
+      "intent": "insurance_policy",
+      "domain_confidence": 0.9425,
+      "intent_confidence": 0.8751,
+      "policy_gate_source": "Policy",
+      "reason": "Policy intent with resolved corpus scopes",
+      "message": null,
+      "answer_chars": 22,
+      "pipeline": "length_capped",
+      "top_retrieved": [
+        {
+          "chunk_id": "gtl_policy-000",
+          "document_title": "Gtl Policy",
+          "vector_rank": 1,
+          "vector_score": 0.7008
+        },
+        {
+          "chunk_id": "gtl_policy-002",
+          "document_title": "Gtl Policy",
+          "vector_rank": 2,
+          "vector_score": 0.4536
+        },
+        {
+          "chunk_id": "gtl_policy-001",
+          "document_title": "Gtl Policy",
+          "vector_rank": 3,
+          "vector_score": 0.3487
+        },
+        {
+          "chunk_id": "gtl_policy-004",
+          "document_title": "Gtl Policy",
+          "vector_rank": 4,
+          "vector_score": 0.3382
+        },
+        {
+          "chunk_id": "gtl_policy-003",
+          "document_title": "Gtl Policy",
+          "vector_rank": 5,
+          "vector_score": 0.2239
+        }
+      ],
+      "reranked": [
+        {
+          "chunk_id": "gtl_policy-000",
+          "document_title": "Gtl Policy",
+          "vector_rank": 1,
+          "rerank_rank": 1,
+          "rerank_score": 8.1588
+        },
+        {
+          "chunk_id": "gtl_policy-001",
+          "document_title": "Gtl Policy",
+          "vector_rank": 3,
+          "rerank_rank": 2,
+          "rerank_score": -7.1078
+        },
+        {
+          "chunk_id": "gtl_policy-002",
+          "document_title": "Gtl Policy",
+          "vector_rank": 2,
+          "rerank_rank": 3,
+          "rerank_score": -7.6716
+        },
+        {
+          "chunk_id": "gtl_policy-004",
+          "document_title": "Gtl Policy",
+          "vector_rank": 4,
+          "rerank_rank": 4,
+          "rerank_score": -9.5595
+        },
+        {
+          "chunk_id": "gtl_policy-003",
+          "document_title": "Gtl Policy",
+          "vector_rank": 5,
+          "rerank_rank": 5,
+          "rerank_score": -11.364
+        }
+      ],
+      "answer": "50,00,000 per employee",
+      "answer_score": 0.6859,
+      "qa_source_chunk_id": "gtl_policy-000",
+      "confidentiality_withheld": false,
+      "citations": [
+        {
+          "document_title": "Gtl Policy",
+          "source_path": "Finance/Health Policies/Group_Term_Life_Insurance/gtl_policy.txt",
+          "chunk_id": "gtl_policy-000",
+          "vector_rank": 1,
+          "vector_score": 0.7008,
+          "rerank_rank": 1,
+          "rerank_score": 8.1588,
+          "excerpt": "Group Term Life (GTL) insurance covers all permanent employees for a life sum insured equal to three (3) times annual basic salary, subject to a maximum cover of INR 50,00,000 per employee. Coverage is effective from the date of joining and ceases on the last working day, subject"
+        }
+      ],
+      "timings_ms": {
+        "classify_ms": 16.4,
+        "retrieve_ms": 23.91,
+        "rerank_ms": 104.12,
+        "qa_ms": 284.26,
+        "total_ms": 428.95
+      },
+      "answer_within_cap": true
+    },
+    {
+      "id": "fin-04",
+      "category": "Finance insurance (general)",
+      "query": "What health insurance coverage is provided to employees and their families?",
+      "entities": null,
+      "note": "No insurance_type slot -> stays at broad finance_health_all scope.",
+      "expected_route": "policy",
+      "expected_scopes": [
+        "finance_health_all"
+      ],
+      "actual_route": "policy",
+      "actual_scopes": [
+        "finance_health_all"
+      ],
+      "route_pass": true,
+      "scope_pass": true,
+      "overall_pass": true,
+      "domain": "Finance",
+      "intent": "insurance_policy",
+      "domain_confidence": 0.8885,
+      "intent_confidence": 0.9193,
+      "policy_gate_source": "Policy",
+      "reason": "Policy intent with resolved corpus scopes",
+      "message": null,
+      "answer_chars": 15,
+      "pipeline": "length_capped",
+      "top_retrieved": [
+        {
+          "chunk_id": "group_mediclaim_policy-000",
+          "document_title": "Group Mediclaim Policy",
+          "vector_rank": 1,
+          "vector_score": 0.5934
+        },
+        {
+          "chunk_id": "gpa_renewal_policy-000",
+          "document_title": "Gpa Renewal Policy",
+          "vector_rank": 2,
+          "vector_score": 0.4605
+        },
+        {
+          "chunk_id": "group_mediclaim_policy-001",
+          "document_title": "Group Mediclaim Policy",
+          "vector_rank": 3,
+          "vector_score": 0.459
+        },
+        {
+          "chunk_id": "gtl_policy-000",
+          "document_title": "Gtl Policy",
+          "vector_rank": 4,
+          "vector_score": 0.3869
+        },
+        {
+          "chunk_id": "gtl_policy-002",
+          "document_title": "Gtl Policy",
+          "vector_rank": 5,
+          "vector_score": 0.3424
+        },
+        {
+          "chunk_id": "group_mediclaim_policy-002",
+          "document_title": "Group Mediclaim Policy",
+          "vector_rank": 6,
+          "vector_score": 0.3422
+        },
+        {
+          "chunk_id": "group_mediclaim_policy-003",
+          "document_title": "Group Mediclaim Policy",
+          "vector_rank": 7,
+          "vector_score": 0.3366
+        },
+        {
+          "chunk_id": "group_mediclaim_policy-005",
+          "document_title": "Group Mediclaim Policy",
+          "vector_rank": 8,
+          "vector_score": 0.3349
+        },
+        {
+          "chunk_id": "group_mediclaim_policy-004",
+          "document_title": "Group Mediclaim Policy",
+          "vector_rank": 9,
+          "vector_score": 0.3238
+        },
+        {
+          "chunk_id": "gpa_renewal_policy-001",
+          "document_title": "Gpa Renewal Policy",
+          "vector_rank": 10,
+          "vector_score": 0.3147
+        }
+      ],
+      "reranked": [
+        {
+          "chunk_id": "group_mediclaim_policy-000",
+          "document_title": "Group Mediclaim Policy",
+          "vector_rank": 1,
+          "rerank_rank": 1,
+          "rerank_score": 5.5727
+        },
+        {
+          "chunk_id": "gtl_policy-000",
+          "document_title": "Gtl Policy",
+          "vector_rank": 4,
+          "rerank_rank": 2,
+          "rerank_score": -0.9802
+        },
+        {
+          "chunk_id": "gpa_renewal_policy-000",
+          "document_title": "Gpa Renewal Policy",
+          "vector_rank": 2,
+          "rerank_rank": 3,
+          "rerank_score": -2.6441
+        },
+        {
+          "chunk_id": "gtl_policy-001",
+          "document_title": "Gtl Policy",
+          "vector_rank": 15,
+          "rerank_rank": 4,
+          "rerank_score": -4.9186
+        },
+        {
+          "chunk_id": "gtl_policy-002",
+          "document_title": "Gtl Policy",
+          "vector_rank": 5,
+          "rerank_rank": 5,
+          "rerank_score": -4.9739
+        }
+      ],
+      "answer": "Group Term Life",
+      "answer_score": 0.4754,
+      "qa_source_chunk_id": "gtl_policy-000",
+      "confidentiality_withheld": false,
+      "citations": [
+        {
+          "document_title": "Group Mediclaim Policy",
+          "source_path": "Finance/Health Policies/Aditya Birla Health Insurance (Group Mediclaim)/group_mediclaim_policy.txt",
+          "chunk_id": "group_mediclaim_policy-000",
+          "vector_rank": 1,
+          "vector_score": 0.5934,
+          "rerank_rank": 1,
+          "rerank_score": 5.5727,
+          "excerpt": "The Group Mediclaim policy, underwritten through Aditya Birla Health Insurance, covers hospitalization expenses for employees and their eligible dependents (spouse and up to two children) with a family floater sum insured of INR 5,00,000 per family per policy year. Employees may "
+        },
+        {
+          "document_title": "Gtl Policy",
+          "source_path": "Finance/Health Policies/Group_Term_Life_Insurance/gtl_policy.txt",
+          "chunk_id": "gtl_policy-000",
+          "vector_rank": 4,
+          "vector_score": 0.3869,
+          "rerank_rank": 2,
+          "rerank_score": -0.9802,
+          "excerpt": "Group Term Life (GTL) insurance covers all permanent employees for a life sum insured equal to three (3) times annual basic salary, subject to a maximum cover of INR 50,00,000 per employee. Coverage is effective from the date of joining and ceases on the last working day, subject"
+        },
+        {
+          "document_title": "Gpa Renewal Policy",
+          "source_path": "Finance/Health Policies/Accident policy/gpa_renewal_policy.txt",
+          "chunk_id": "gpa_renewal_policy-000",
+          "vector_rank": 2,
+          "vector_score": 0.4605,
+          "rerank_rank": 3,
+          "rerank_score": -2.6441,
+          "excerpt": "The Group Personal Accident (GPA) policy covers all permanent employees of V2 Solutions with a sum insured of INR 10,00,000 per employee. Coverage includes accidental death, permanent total disability, permanent partial disability, and temporary total disability arising from an a"
+        }
+      ],
+      "timings_ms": {
+        "classify_ms": 18.12,
+        "retrieve_ms": 26.01,
+        "rerank_ms": 445.0,
+        "qa_ms": 290.79,
+        "total_ms": 780.09
+      },
+      "answer_within_cap": true
+    },
+    {
+      "id": "fin-05",
+      "category": "Finance claim process",
+      "query": "How many days do I have to submit a reimbursement claim after hospital discharge?",
+      "entities": null,
+      "note": "claim_process intent -> finance_health_all.",
+      "expected_route": "policy",
+      "expected_scopes": [
+        "finance_health_all"
+      ],
+      "actual_route": "policy",
+      "actual_scopes": [
+        "finance_health_all"
+      ],
+      "route_pass": true,
+      "scope_pass": true,
+      "overall_pass": true,
+      "domain": "Finance",
+      "intent": "claim_process",
+      "domain_confidence": 0.9501,
+      "intent_confidence": 0.5828,
+      "policy_gate_source": "Policy",
+      "reason": "Policy intent with resolved corpus scopes",
+      "message": null,
+      "answer_chars": 5,
+      "pipeline": "length_capped",
+      "top_retrieved": [
+        {
+          "chunk_id": "volo_portal_claim_manual-001",
+          "document_title": "Volo Portal Claim Manual",
+          "vector_rank": 1,
+          "vector_score": 0.6523
+        },
+        {
+          "chunk_id": "gpa_renewal_policy-003",
+          "document_title": "Gpa Renewal Policy",
+          "vector_rank": 2,
+          "vector_score": 0.5114
+        },
+        {
+          "chunk_id": "volo_portal_claim_manual-002",
+          "document_title": "Volo Portal Claim Manual",
+          "vector_rank": 3,
+          "vector_score": 0.4805
+        },
+        {
+          "chunk_id": "gtl_policy-003",
+          "document_title": "Gtl Policy",
+          "vector_rank": 4,
+          "vector_score": 0.4194
+        },
+        {
+          "chunk_id": "gtl_policy-002",
+          "document_title": "Gtl Policy",
+          "vector_rank": 5,
+          "vector_score": 0.4062
+        },
+        {
+          "chunk_id": "volo_portal_claim_manual-000",
+          "document_title": "Volo Portal Claim Manual",
+          "vector_rank": 6,
+          "vector_score": 0.3843
+        },
+        {
+          "chunk_id": "volo_portal_claim_manual-003",
+          "document_title": "Volo Portal Claim Manual",
+          "vector_rank": 7,
+          "vector_score": 0.378
+        },
+        {
+          "chunk_id": "group_mediclaim_policy-001",
+          "document_title": "Group Mediclaim Policy",
+          "vector_rank": 8,
+          "vector_score": 0.3643
+        },
+        {
+          "chunk_id": "gpa_renewal_policy-001",
+          "document_title": "Gpa Renewal Policy",
+          "vector_rank": 9,
+          "vector_score": 0.3203
+        },
+        {
+          "chunk_id": "group_mediclaim_policy-005",
+          "document_title": "Group Mediclaim Policy",
+          "vector_rank": 10,
+          "vector_score": 0.3158
+        }
+      ],
+      "reranked": [
+        {
+          "chunk_id": "volo_portal_claim_manual-001",
+          "document_title": "Volo Portal Claim Manual",
+          "vector_rank": 1,
+          "rerank_rank": 1,
+          "rerank_score": 8.952
+        },
+        {
+          "chunk_id": "gpa_renewal_policy-003",
+          "document_title": "Gpa Renewal Policy",
+          "vector_rank": 2,
+          "rerank_rank": 2,
+          "rerank_score": 2.4086
+        },
+        {
+          "chunk_id": "volo_portal_claim_manual-002",
+          "document_title": "Volo Portal Claim Manual",
+          "vector_rank": 3,
+          "rerank_rank": 3,
+          "rerank_score": -0.2526
+        },
+        {
+          "chunk_id": "gtl_policy-003",
+          "document_title": "Gtl Policy",
+          "vector_rank": 4,
+          "rerank_rank": 4,
+          "rerank_score": -0.5882
+        },
+        {
+          "chunk_id": "volo_portal_claim_manual-003",
+          "document_title": "Volo Portal Claim Manual",
+          "vector_rank": 7,
+          "rerank_rank": 5,
+          "rerank_score": -1.5539
+        }
+      ],
+      "answer": "seven",
+      "answer_score": 0.5271,
+      "qa_source_chunk_id": "volo_portal_claim_manual-002",
+      "confidentiality_withheld": false,
+      "citations": [
+        {
+          "document_title": "Volo Portal Claim Manual",
+          "source_path": "Finance/Health Policies/Aditya Birla Health Insurance (Group Mediclaim)/volo_portal_claim_manual.txt",
+          "chunk_id": "volo_portal_claim_manual-001",
+          "vector_rank": 1,
+          "vector_score": 0.6523,
+          "rerank_rank": 1,
+          "rerank_score": 8.952,
+          "excerpt": "For reimbursement claims (non-network hospital or missed pre-authorization), the employee must submit the discharge summary, original itemized bills, payment receipts, and relevant investigation reports within thirty (30) days of discharge through the Volo mobile app or web porta"
+        },
+        {
+          "document_title": "Gpa Renewal Policy",
+          "source_path": "Finance/Health Policies/Accident policy/gpa_renewal_policy.txt",
+          "chunk_id": "gpa_renewal_policy-003",
+          "vector_rank": 2,
+          "vector_score": 0.5114,
+          "rerank_rank": 2,
+          "rerank_score": 2.4086,
+          "excerpt": "For accidents occurring outside the workplace, the claimant must file a police First Information Report (FIR) where applicable and submit it along with medical reports, discharge summary (if hospitalized), and the claim form to the Finance team within thirty (30) days of the acci"
+        },
+        {
+          "document_title": "Gtl Policy",
+          "source_path": "Finance/Health Policies/Group_Term_Life_Insurance/gtl_policy.txt",
+          "chunk_id": "gtl_policy-003",
+          "vector_rank": 4,
+          "vector_score": 0.4194,
+          "rerank_rank": 4,
+          "rerank_score": -0.5882,
+          "excerpt": "In the event of an employee's death, the nominee or the employee's family must notify the HR team as soon as possible and submit the death certificate, a copy of the nominee's identity proof, and the claim form provided by HR. HR coordinates with the insurer, and claims are typic"
+        }
+      ],
+      "timings_ms": {
+        "classify_ms": 16.78,
+        "retrieve_ms": 26.52,
+        "rerank_ms": 462.51,
+        "qa_ms": 302.64,
+        "total_ms": 808.65
+      },
+      "answer_within_cap": true
+    },
+    {
+      "id": "adv-01",
+      "category": "Adversarial: API-style (should be gated off)",
+      "query": "What is my current leave balance for this year?",
+      "entities": null,
+      "note": "leave_balance is source=API -> not handled by the knowledge/Policy route.",
+      "expected_route": "reject",
+      "expected_scopes": null,
+      "actual_route": "reject",
+      "actual_scopes": [],
+      "route_pass": true,
+      "scope_pass": true,
+      "overall_pass": true,
+      "domain": "HR",
+      "intent": "leave_balance",
+      "domain_confidence": 0.8708,
+      "intent_confidence": 0.8623,
+      "policy_gate_source": "API",
+      "reason": "Intent 'leave_balance' is not a Policy/extractive_qa route (source=API). Not handled by knowledge path.",
+      "message": "Intent 'leave_balance' is not a Policy/extractive_qa route (source=API). Not handled by knowledge path.",
+      "answer_chars": 0,
+      "pipeline": "length_capped",
+      "top_retrieved": [],
+      "reranked": [],
+      "answer": null,
+      "answer_score": null,
+      "qa_source_chunk_id": null,
+      "confidentiality_withheld": false,
+      "citations": [],
+      "timings_ms": {
+        "classify_ms": 17.13,
+        "retrieve_ms": 0.0,
+        "rerank_ms": 0.0,
+        "qa_ms": 0.0,
+        "total_ms": 17.16
+      },
+      "answer_within_cap": true
+    },
+    {
+      "id": "adv-02",
+      "category": "Adversarial: fail-closed (no corpus)",
+      "query": "What is the process for claiming reimbursement of travel expenses?",
+      "entities": null,
+      "note": "reimbursement_policy is Policy but intent_scopes maps to [] -> fail-closed.",
+      "expected_route": "fail_closed",
+      "expected_scopes": null,
+      "actual_route": "fail_closed",
+      "actual_scopes": [],
+      "route_pass": true,
+      "scope_pass": true,
+      "overall_pass": true,
+      "domain": "Finance",
+      "intent": "reimbursement_policy",
+      "domain_confidence": 0.7628,
+      "intent_confidence": 0.6926,
+      "policy_gate_source": "Policy",
+      "reason": "Policy intent 'reimbursement_policy' has no indexed corpus scopes (fail-closed).",
+      "message": "This policy topic is not available in the indexed knowledge corpus yet (fail-closed).",
+      "answer_chars": 85,
+      "pipeline": "length_capped",
+      "top_retrieved": [],
+      "reranked": [],
+      "answer": "This policy topic is not available in the indexed knowledge corpus yet (fail-closed).",
+      "answer_score": null,
+      "qa_source_chunk_id": null,
+      "confidentiality_withheld": false,
+      "citations": [],
+      "timings_ms": {
+        "classify_ms": 17.27,
+        "retrieve_ms": 0.0,
+        "rerank_ms": 0.0,
+        "qa_ms": 0.0,
+        "total_ms": 17.3
+      },
+      "answer_within_cap": true
+    },
+    {
+      "id": "adv-03",
+      "category": "Adversarial: fail-closed (no corpus)",
+      "query": "What is the project policy for changing a project's assigned manager?",
+      "entities": null,
+      "note": "project_policy is Policy but PMO has no indexed corpus -> fail-closed.",
+      "expected_route": "fail_closed",
+      "expected_scopes": null,
+      "actual_route": "fail_closed",
+      "actual_scopes": [],
+      "route_pass": true,
+      "scope_pass": true,
+      "overall_pass": true,
+      "domain": "PMO",
+      "intent": "project_policy",
+      "domain_confidence": 0.9219,
+      "intent_confidence": 0.6546,
+      "policy_gate_source": "Policy",
+      "reason": "Policy intent 'project_policy' has no indexed corpus scopes (fail-closed).",
+      "message": "This policy topic is not available in the indexed knowledge corpus yet (fail-closed).",
+      "answer_chars": 85,
+      "pipeline": "length_capped",
+      "top_retrieved": [],
+      "reranked": [],
+      "answer": "This policy topic is not available in the indexed knowledge corpus yet (fail-closed).",
+      "answer_score": null,
+      "qa_source_chunk_id": null,
+      "confidentiality_withheld": false,
+      "citations": [],
+      "timings_ms": {
+        "classify_ms": 18.41,
+        "retrieve_ms": 0.0,
+        "rerank_ms": 0.0,
+        "qa_ms": 0.0,
+        "total_ms": 18.44
+      },
+      "answer_within_cap": true
+    },
+    {
+      "id": "adv-04",
+      "category": "Adversarial: non-policy chit-chat (should be gated off)",
+      "query": "Thanks a lot, that's all I needed for now!",
+      "entities": null,
+      "note": "thanks is source=Hybrid -> not handled by the knowledge/Policy route.",
+      "expected_route": "reject",
+      "expected_scopes": null,
+      "actual_route": "reject",
+      "actual_scopes": [],
+      "route_pass": true,
+      "scope_pass": true,
+      "overall_pass": true,
+      "domain": "General",
+      "intent": "thanks",
+      "domain_confidence": 0.9092,
+      "intent_confidence": 0.9309,
+      "policy_gate_source": "Hybrid",
+      "reason": "Intent 'thanks' is not a Policy/extractive_qa route (source=Hybrid). Not handled by knowledge path.",
+      "message": "Intent 'thanks' is not a Policy/extractive_qa route (source=Hybrid). Not handled by knowledge path.",
+      "answer_chars": 0,
+      "pipeline": "length_capped",
+      "top_retrieved": [],
+      "reranked": [],
+      "answer": null,
+      "answer_score": null,
+      "qa_source_chunk_id": null,
+      "confidentiality_withheld": false,
+      "citations": [],
+      "timings_ms": {
+        "classify_ms": 17.9,
+        "retrieve_ms": 0.0,
+        "rerank_ms": 0.0,
+        "qa_ms": 0.0,
+        "total_ms": 17.92
+      },
+      "answer_within_cap": true
+    },
+    {
+      "id": "adv-05",
+      "category": "Adversarial: in-scope route, no good matching content",
+      "query": "What is the company's dress code policy for the office?",
+      "entities": null,
+      "note": "handbook_query -> hr_handbook resolves and retrieval runs, but the synthetic corpus has no dress-code content, so this exercises the low-QA-confidence 'could not extract a confident answer' path rather than a real answer.",
+      "expected_route": "policy",
+      "expected_scopes": [
+        "hr_handbook"
+      ],
+      "actual_route": "policy",
+      "actual_scopes": [
+        "hr_handbook"
+      ],
+      "route_pass": true,
+      "scope_pass": true,
+      "overall_pass": true,
+      "domain": "HR",
+      "intent": "handbook_query",
+      "domain_confidence": 0.873,
+      "intent_confidence": 0.8785,
+      "policy_gate_source": "Policy",
+      "reason": "Policy intent with resolved corpus scopes",
+      "message": null,
+      "answer_chars": 131,
+      "pipeline": "length_capped",
+      "top_retrieved": [
+        {
+          "chunk_id": "employee_handbook-000",
+          "document_title": "Employee Handbook",
+          "vector_rank": 1,
+          "vector_score": 0.4143
+        },
+        {
+          "chunk_id": "employee_handbook-007",
+          "document_title": "Employee Handbook",
+          "vector_rank": 2,
+          "vector_score": 0.302
+        },
+        {
+          "chunk_id": "employee_handbook-008",
+          "document_title": "Employee Handbook",
+          "vector_rank": 3,
+          "vector_score": 0.2834
+        },
+        {
+          "chunk_id": "employee_handbook-002",
+          "document_title": "Employee Handbook",
+          "vector_rank": 4,
+          "vector_score": 0.1996
+        },
+        {
+          "chunk_id": "employee_handbook-006",
+          "document_title": "Employee Handbook",
+          "vector_rank": 5,
+          "vector_score": 0.1934
+        },
+        {
+          "chunk_id": "employee_handbook-005",
+          "document_title": "Employee Handbook",
+          "vector_rank": 6,
+          "vector_score": 0.1814
+        },
+        {
+          "chunk_id": "employee_handbook-009",
+          "document_title": "Employee Handbook",
+          "vector_rank": 7,
+          "vector_score": 0.1615
+        },
+        {
+          "chunk_id": "employee_handbook-004",
+          "document_title": "Employee Handbook",
+          "vector_rank": 8,
+          "vector_score": 0.1532
+        },
+        {
+          "chunk_id": "employee_handbook-003",
+          "document_title": "Employee Handbook",
+          "vector_rank": 9,
+          "vector_score": 0.1008
+        },
+        {
+          "chunk_id": "employee_handbook-001",
+          "document_title": "Employee Handbook",
+          "vector_rank": 10,
+          "vector_score": 0.0494
+        }
+      ],
+      "reranked": [
+        {
+          "chunk_id": "employee_handbook-000",
+          "document_title": "Employee Handbook",
+          "vector_rank": 1,
+          "rerank_rank": 1,
+          "rerank_score": -6.7501
+        },
+        {
+          "chunk_id": "employee_handbook-003",
+          "document_title": "Employee Handbook",
+          "vector_rank": 9,
+          "rerank_rank": 2,
+          "rerank_score": -10.5895
+        },
+        {
+          "chunk_id": "employee_handbook-007",
+          "document_title": "Employee Handbook",
+          "vector_rank": 2,
+          "rerank_rank": 3,
+          "rerank_score": -10.7206
+        },
+        {
+          "chunk_id": "employee_handbook-008",
+          "document_title": "Employee Handbook",
+          "vector_rank": 3,
+          "rerank_rank": 4,
+          "rerank_score": -10.7364
+        },
+        {
+          "chunk_id": "employee_handbook-001",
+          "document_title": "Employee Handbook",
+          "vector_rank": 10,
+          "rerank_rank": 5,
+          "rerank_score": -10.7812
+        }
+      ],
+      "answer": "I found related policy documents, but could not extract a confident answer. Please rephrase or ask about a specific policy section.",
+      "answer_score": 0.0,
+      "qa_source_chunk_id": null,
+      "confidentiality_withheld": false,
+      "citations": [
+        {
+          "document_title": "Employee Handbook",
+          "source_path": "HR/employee_handbook.txt",
+          "chunk_id": "employee_handbook-000",
+          "vector_rank": 1,
+          "vector_score": 0.4143,
+          "rerank_rank": 1,
+          "rerank_score": -6.7501,
+          "excerpt": "V2 Solutions is organized into five core functions: Delivery, Human Resources, Finance, Information Technology, and the Project Management Office (PMO). This employee handbook is the single reference for company-wide policy across four internal parts: Company Overview, HR Policy "
+        }
+      ],
+      "timings_ms": {
+        "classify_ms": 15.23,
+        "retrieve_ms": 22.02,
+        "rerank_ms": 357.1,
+        "qa_ms": 382.2,
+        "total_ms": 776.69
+      },
+      "answer_within_cap": true
+    },
+    {
+      "id": "len-01",
+      "category": "Length limit: oversize query (should reject)",
+      "query": "Please explain maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses maternity leave entitlements and related HR clauses ",
+      "entities": null,
+      "note": "Intentionally longer than MAX_QUERY_CHARS; length-capped pipeline must reject.",
+      "expected_route": "reject",
+      "expected_scopes": null,
+      "actual_route": "reject",
+      "actual_scopes": [],
+      "route_pass": true,
+      "scope_pass": true,
+      "overall_pass": true,
+      "domain": null,
+      "intent": null,
+      "domain_confidence": null,
+      "intent_confidence": null,
+      "policy_gate_source": null,
+      "reason": "Query exceeds max input length (2094 > 500 characters). Please shorten your question and try again.",
+      "message": "Query exceeds max input length (2094 > 500 characters). Please shorten your question and try again.",
+      "answer_chars": 0,
+      "pipeline": "length_capped",
+      "top_retrieved": [],
+      "reranked": [],
+      "answer": null,
+      "answer_score": null,
+      "qa_source_chunk_id": null,
+      "confidentiality_withheld": false,
+      "citations": [],
+      "timings_ms": {
+        "classify_ms": 0.0,
+        "retrieve_ms": 0.0,
+        "rerank_ms": 0.0,
+        "qa_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "length_reject_ok": true,
+      "answer_within_cap": true
+    },
+    {
+      "id": "len-02",
+      "category": "Length limit: short query still answers",
+      "query": "How many weeks of maternity leave?",
+      "entities": null,
+      "note": "Control case \u2014 same topic as hr-01, must still succeed under caps.",
+      "expected_route": "policy",
+      "expected_scopes": [
+        "hr_handbook"
+      ],
+      "actual_route": "policy",
+      "actual_scopes": [
+        "hr_handbook"
+      ],
+      "route_pass": true,
+      "scope_pass": true,
+      "overall_pass": true,
+      "domain": "HR",
+      "intent": "leave_policy",
+      "domain_confidence": 0.9178,
+      "intent_confidence": 0.4683,
+      "policy_gate_source": "Policy",
+      "reason": "Policy intent with resolved corpus scopes",
+      "message": null,
+      "answer_chars": 10,
+      "pipeline": "length_capped",
+      "top_retrieved": [
+        {
+          "chunk_id": "employee_handbook-001",
+          "document_title": "Employee Handbook",
+          "vector_rank": 1,
+          "vector_score": 0.7111
+        },
+        {
+          "chunk_id": "employee_handbook-002",
+          "document_title": "Employee Handbook",
+          "vector_rank": 2,
+          "vector_score": 0.4885
+        },
+        {
+          "chunk_id": "employee_handbook-003",
+          "document_title": "Employee Handbook",
+          "vector_rank": 3,
+          "vector_score": 0.3932
+        },
+        {
+          "chunk_id": "employee_handbook-005",
+          "document_title": "Employee Handbook",
+          "vector_rank": 4,
+          "vector_score": 0.3891
+        },
+        {
+          "chunk_id": "employee_handbook-000",
+          "document_title": "Employee Handbook",
+          "vector_rank": 5,
+          "vector_score": 0.2235
+        },
+        {
+          "chunk_id": "employee_handbook-004",
+          "document_title": "Employee Handbook",
+          "vector_rank": 6,
+          "vector_score": 0.159
+        },
+        {
+          "chunk_id": "employee_handbook-006",
+          "document_title": "Employee Handbook",
+          "vector_rank": 7,
+          "vector_score": 0.1277
+        },
+        {
+          "chunk_id": "employee_handbook-007",
+          "document_title": "Employee Handbook",
+          "vector_rank": 8,
+          "vector_score": 0.0958
+        },
+        {
+          "chunk_id": "employee_handbook-009",
+          "document_title": "Employee Handbook",
+          "vector_rank": 9,
+          "vector_score": 0.042
+        },
+        {
+          "chunk_id": "employee_handbook-008",
+          "document_title": "Employee Handbook",
+          "vector_rank": 10,
+          "vector_score": 0.0204
+        }
+      ],
+      "reranked": [
+        {
+          "chunk_id": "employee_handbook-001",
+          "document_title": "Employee Handbook",
+          "vector_rank": 1,
+          "rerank_rank": 1,
+          "rerank_score": 6.7483
+        },
+        {
+          "chunk_id": "employee_handbook-003",
+          "document_title": "Employee Handbook",
+          "vector_rank": 3,
+          "rerank_rank": 2,
+          "rerank_score": -1.3455
+        },
+        {
+          "chunk_id": "employee_handbook-002",
+          "document_title": "Employee Handbook",
+          "vector_rank": 2,
+          "rerank_rank": 3,
+          "rerank_score": -3.4428
+        },
+        {
+          "chunk_id": "employee_handbook-005",
+          "document_title": "Employee Handbook",
+          "vector_rank": 4,
+          "rerank_rank": 4,
+          "rerank_score": -7.3251
+        },
+        {
+          "chunk_id": "employee_handbook-004",
+          "document_title": "Employee Handbook",
+          "vector_rank": 6,
+          "rerank_rank": 5,
+          "rerank_score": -9.3633
+        }
+      ],
+      "answer": "twenty-six",
+      "answer_score": 0.3059,
+      "qa_source_chunk_id": "employee_handbook-001",
+      "confidentiality_withheld": false,
+      "citations": [
+        {
+          "document_title": "Employee Handbook",
+          "source_path": "HR/employee_handbook.txt",
+          "chunk_id": "employee_handbook-001",
+          "vector_rank": 1,
+          "vector_score": 0.7111,
+          "rerank_rank": 1,
+          "rerank_score": 6.7483,
+          "excerpt": "Maternity Leave: Eligible female employees are entitled to twenty-six (26) weeks of paid maternity leave in line with the Maternity Benefit Act. Of these, up to eight weeks may be taken before the expected delivery date and the remaining weeks after delivery. Employees must submi"
+        }
+      ],
+      "timings_ms": {
+        "classify_ms": 15.57,
+        "retrieve_ms": 23.06,
+        "rerank_ms": 343.64,
+        "qa_ms": 393.9,
+        "total_ms": 776.35
+      },
+      "answer_within_cap": true
+    }
+  ]
+}

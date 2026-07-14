@@ -1,0 +1,678 @@
+{
+  "dataset": {
+    "path": "data/generated/intents_eval.jsonl",
+    "n_examples": 2880
+  },
+  "model_dir": "model_results/minilm_multitask_results/minilm_multitask",
+  "domain": {
+    "per_class": {
+      "Administration": {
+        "precision": 1.0,
+        "recall": 0.983,
+        "f1": 0.9914,
+        "support": 352
+      },
+      "Finance": {
+        "precision": 0.9925,
+        "recall": 0.9888,
+        "f1": 0.9907,
+        "support": 538
+      },
+      "General": {
+        "precision": 0.9972,
+        "recall": 0.9944,
+        "f1": 0.9958,
+        "support": 359
+      },
+      "HR": {
+        "precision": 0.982,
+        "recall": 0.9834,
+        "f1": 0.9827,
+        "support": 722
+      },
+      "IT": {
+        "precision": 0.9911,
+        "recall": 0.9964,
+        "f1": 0.9937,
+        "support": 556
+      },
+      "PMO": {
+        "precision": 0.9832,
+        "recall": 0.9972,
+        "f1": 0.9902,
+        "support": 353
+      }
+    },
+    "macro_f1": 0.9907,
+    "macro_precision": 0.991,
+    "macro_recall": 0.9905,
+    "weighted_f1": 0.9899,
+    "weighted_precision": 0.99,
+    "weighted_recall": 0.9899,
+    "accuracy": 0.9899
+  },
+  "intent": {
+    "per_class": {
+      "access_request": {
+        "precision": 1.0,
+        "recall": 0.9091,
+        "f1": 0.9524,
+        "support": 66
+      },
+      "account_unlock": {
+        "precision": 0.9355,
+        "recall": 1.0,
+        "f1": 0.9667,
+        "support": 58
+      },
+      "asset_request": {
+        "precision": 0.9844,
+        "recall": 0.9692,
+        "f1": 0.9767,
+        "support": 65
+      },
+      "attendance": {
+        "precision": 0.9848,
+        "recall": 0.9559,
+        "f1": 0.9701,
+        "support": 68
+      },
+      "cafeteria": {
+        "precision": 0.9661,
+        "recall": 0.9661,
+        "f1": 0.9661,
+        "support": 59
+      },
+      "chitchat": {
+        "precision": 0.9828,
+        "recall": 0.9828,
+        "f1": 0.9828,
+        "support": 58
+      },
+      "claim_process": {
+        "precision": 0.9459,
+        "recall": 0.9859,
+        "f1": 0.9655,
+        "support": 71
+      },
+      "claim_status": {
+        "precision": 0.873,
+        "recall": 0.9322,
+        "f1": 0.9016,
+        "support": 59
+      },
+      "clarification": {
+        "precision": 1.0,
+        "recall": 0.9365,
+        "f1": 0.9672,
+        "support": 63
+      },
+      "employee_profile": {
+        "precision": 0.9118,
+        "recall": 0.9118,
+        "f1": 0.9118,
+        "support": 68
+      },
+      "fallback": {
+        "precision": 0.9592,
+        "recall": 0.94,
+        "f1": 0.9495,
+        "support": 50
+      },
+      "greeting": {
+        "precision": 0.9016,
+        "recall": 0.9649,
+        "f1": 0.9322,
+        "support": 57
+      },
+      "handbook_query": {
+        "precision": 0.9714,
+        "recall": 0.9067,
+        "f1": 0.9379,
+        "support": 75
+      },
+      "hardware_issue": {
+        "precision": 0.9643,
+        "recall": 1.0,
+        "f1": 0.9818,
+        "support": 54
+      },
+      "help": {
+        "precision": 0.9429,
+        "recall": 0.9429,
+        "f1": 0.9429,
+        "support": 70
+      },
+      "holiday_calendar": {
+        "precision": 0.9655,
+        "recall": 0.9825,
+        "f1": 0.9739,
+        "support": 57
+      },
+      "insurance_policy": {
+        "precision": 0.9853,
+        "recall": 0.9571,
+        "f1": 0.971,
+        "support": 70
+      },
+      "leave_application": {
+        "precision": 0.9831,
+        "recall": 1.0,
+        "f1": 0.9915,
+        "support": 58
+      },
+      "leave_balance": {
+        "precision": 0.9692,
+        "recall": 0.9844,
+        "f1": 0.9767,
+        "support": 64
+      },
+      "leave_policy": {
+        "precision": 0.8889,
+        "recall": 0.9796,
+        "f1": 0.932,
+        "support": 49
+      },
+      "offboarding": {
+        "precision": 0.9643,
+        "recall": 0.9818,
+        "f1": 0.973,
+        "support": 55
+      },
+      "office_facility": {
+        "precision": 0.9516,
+        "recall": 0.9516,
+        "f1": 0.9516,
+        "support": 62
+      },
+      "office_timings": {
+        "precision": 1.0,
+        "recall": 0.9661,
+        "f1": 0.9828,
+        "support": 59
+      },
+      "onboarding": {
+        "precision": 0.9434,
+        "recall": 0.9615,
+        "f1": 0.9524,
+        "support": 52
+      },
+      "organization_structure": {
+        "precision": 0.9636,
+        "recall": 0.9464,
+        "f1": 0.955,
+        "support": 56
+      },
+      "parking": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 58
+      },
+      "password_reset": {
+        "precision": 0.9231,
+        "recall": 0.9057,
+        "f1": 0.9143,
+        "support": 53
+      },
+      "payroll_schedule": {
+        "precision": 0.9825,
+        "recall": 1.0,
+        "f1": 0.9912,
+        "support": 56
+      },
+      "payslip": {
+        "precision": 1.0,
+        "recall": 0.9821,
+        "f1": 0.991,
+        "support": 56
+      },
+      "performance_policy": {
+        "precision": 0.9839,
+        "recall": 0.9385,
+        "f1": 0.9606,
+        "support": 65
+      },
+      "project_assignment": {
+        "precision": 0.9672,
+        "recall": 0.9516,
+        "f1": 0.9593,
+        "support": 62
+      },
+      "project_details": {
+        "precision": 0.9815,
+        "recall": 1.0,
+        "f1": 0.9907,
+        "support": 53
+      },
+      "project_policy": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 59
+      },
+      "reimbursement_policy": {
+        "precision": 1.0,
+        "recall": 0.9825,
+        "f1": 0.9912,
+        "support": 57
+      },
+      "reimbursement_status": {
+        "precision": 0.9649,
+        "recall": 0.9016,
+        "f1": 0.9322,
+        "support": 61
+      },
+      "reporting_manager": {
+        "precision": 0.8814,
+        "recall": 0.9455,
+        "f1": 0.9123,
+        "support": 55
+      },
+      "resource_allocation": {
+        "precision": 0.9661,
+        "recall": 1.0,
+        "f1": 0.9828,
+        "support": 57
+      },
+      "salary": {
+        "precision": 0.9792,
+        "recall": 0.9592,
+        "f1": 0.9691,
+        "support": 49
+      },
+      "security_policy": {
+        "precision": 0.9143,
+        "recall": 0.9412,
+        "f1": 0.9275,
+        "support": 68
+      },
+      "software_issue": {
+        "precision": 1.0,
+        "recall": 0.9846,
+        "f1": 0.9922,
+        "support": 65
+      },
+      "software_request": {
+        "precision": 0.9859,
+        "recall": 1.0,
+        "f1": 0.9929,
+        "support": 70
+      },
+      "tax_documents": {
+        "precision": 1.0,
+        "recall": 0.9831,
+        "f1": 0.9915,
+        "support": 59
+      },
+      "thanks": {
+        "precision": 0.95,
+        "recall": 0.9344,
+        "f1": 0.9421,
+        "support": 61
+      },
+      "timesheet_status": {
+        "precision": 1.0,
+        "recall": 0.9683,
+        "f1": 0.9839,
+        "support": 63
+      },
+      "timesheet_submission": {
+        "precision": 0.9672,
+        "recall": 1.0,
+        "f1": 0.9833,
+        "support": 59
+      },
+      "travel_policy": {
+        "precision": 1.0,
+        "recall": 0.9344,
+        "f1": 0.9661,
+        "support": 61
+      },
+      "visitor_pass": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 53
+      },
+      "vpn_help": {
+        "precision": 0.9032,
+        "recall": 0.9825,
+        "f1": 0.9412,
+        "support": 57
+      }
+    },
+    "macro_f1": 0.9642,
+    "macro_precision": 0.9644,
+    "macro_recall": 0.9648,
+    "weighted_f1": 0.964,
+    "weighted_precision": 0.9649,
+    "weighted_recall": 0.9639,
+    "accuracy": 0.9639,
+    "top_confused_pairs": [
+      {
+        "true": "reimbursement_status",
+        "pred": "claim_status",
+        "count": 6
+      },
+      {
+        "true": "access_request",
+        "pred": "vpn_help",
+        "count": 5
+      },
+      {
+        "true": "handbook_query",
+        "pred": "security_policy",
+        "count": 4
+      },
+      {
+        "true": "password_reset",
+        "pred": "account_unlock",
+        "count": 4
+      },
+      {
+        "true": "security_policy",
+        "pred": "password_reset",
+        "count": 4
+      },
+      {
+        "true": "employee_profile",
+        "pred": "reporting_manager",
+        "count": 3
+      },
+      {
+        "true": "organization_structure",
+        "pred": "reporting_manager",
+        "count": 3
+      },
+      {
+        "true": "thanks",
+        "pred": "greeting",
+        "count": 3
+      },
+      {
+        "true": "attendance",
+        "pred": "employee_profile",
+        "count": 2
+      },
+      {
+        "true": "claim_status",
+        "pred": "reimbursement_status",
+        "count": 2
+      },
+      {
+        "true": "clarification",
+        "pred": "greeting",
+        "count": 2
+      },
+      {
+        "true": "greeting",
+        "pred": "thanks",
+        "count": 2
+      },
+      {
+        "true": "handbook_query",
+        "pred": "leave_policy",
+        "count": 2
+      },
+      {
+        "true": "help",
+        "pred": "leave_balance",
+        "count": 2
+      },
+      {
+        "true": "office_facility",
+        "pred": "cafeteria",
+        "count": 2
+      },
+      {
+        "true": "timesheet_status",
+        "pred": "timesheet_submission",
+        "count": 2
+      },
+      {
+        "true": "travel_policy",
+        "pred": "office_facility",
+        "count": 2
+      },
+      {
+        "true": "access_request",
+        "pred": "claim_process",
+        "count": 1
+      },
+      {
+        "true": "asset_request",
+        "pred": "employee_profile",
+        "count": 1
+      },
+      {
+        "true": "asset_request",
+        "pred": "hardware_issue",
+        "count": 1
+      }
+    ]
+  },
+  "domain_labels": [
+    "Administration",
+    "Finance",
+    "General",
+    "HR",
+    "IT",
+    "PMO"
+  ],
+  "intent_labels": [
+    "access_request",
+    "account_unlock",
+    "asset_request",
+    "attendance",
+    "cafeteria",
+    "chitchat",
+    "claim_process",
+    "claim_status",
+    "clarification",
+    "employee_profile",
+    "fallback",
+    "greeting",
+    "handbook_query",
+    "hardware_issue",
+    "help",
+    "holiday_calendar",
+    "insurance_policy",
+    "leave_application",
+    "leave_balance",
+    "leave_policy",
+    "offboarding",
+    "office_facility",
+    "office_timings",
+    "onboarding",
+    "organization_structure",
+    "parking",
+    "password_reset",
+    "payroll_schedule",
+    "payslip",
+    "performance_policy",
+    "project_assignment",
+    "project_details",
+    "project_policy",
+    "reimbursement_policy",
+    "reimbursement_status",
+    "reporting_manager",
+    "resource_allocation",
+    "salary",
+    "security_policy",
+    "software_issue",
+    "software_request",
+    "tax_documents",
+    "thanks",
+    "timesheet_status",
+    "timesheet_submission",
+    "travel_policy",
+    "visitor_pass",
+    "vpn_help"
+  ],
+  "domain_confusion_matrix": [
+    [
+      346,
+      1,
+      0,
+      3,
+      0,
+      2
+    ],
+    [
+      0,
+      532,
+      0,
+      6,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      357,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      1,
+      710,
+      5,
+      4
+    ],
+    [
+      0,
+      1,
+      0,
+      1,
+      554,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      352
+    ]
+  ],
+  "latency": {
+    "mean_ms": 12.513,
+    "p50_ms": 11.93,
+    "p95_ms": 15.16,
+    "p99_ms": 26.16,
+    "min_ms": 8.63,
+    "max_ms": 233.07,
+    "throughput_per_sec": 79.92,
+    "n_samples": 2880,
+    "total_wall_seconds": 38.05
+  },
+  "calibration_domain": [
+    {
+      "bin_range": "[0.0, 0.1)",
+      "count": 0,
+      "accuracy": null
+    },
+    {
+      "bin_range": "[0.1, 0.2)",
+      "count": 0,
+      "accuracy": null
+    },
+    {
+      "bin_range": "[0.2, 0.3)",
+      "count": 0,
+      "accuracy": null
+    },
+    {
+      "bin_range": "[0.3, 0.4)",
+      "count": 5,
+      "accuracy": 0.4
+    },
+    {
+      "bin_range": "[0.4, 0.5)",
+      "count": 12,
+      "accuracy": 0.6667
+    },
+    {
+      "bin_range": "[0.5, 0.6)",
+      "count": 21,
+      "accuracy": 0.6667
+    },
+    {
+      "bin_range": "[0.6, 0.7)",
+      "count": 35,
+      "accuracy": 0.8571
+    },
+    {
+      "bin_range": "[0.7, 0.8)",
+      "count": 85,
+      "accuracy": 0.9412
+    },
+    {
+      "bin_range": "[0.8, 0.9)",
+      "count": 1100,
+      "accuracy": 0.9973
+    },
+    {
+      "bin_range": "[0.9, 1.0)",
+      "count": 1622,
+      "accuracy": 0.9988
+    }
+  ],
+  "calibration_intent": [
+    {
+      "bin_range": "[0.0, 0.1)",
+      "count": 0,
+      "accuracy": null
+    },
+    {
+      "bin_range": "[0.1, 0.2)",
+      "count": 3,
+      "accuracy": 0.0
+    },
+    {
+      "bin_range": "[0.2, 0.3)",
+      "count": 28,
+      "accuracy": 0.4643
+    },
+    {
+      "bin_range": "[0.3, 0.4)",
+      "count": 40,
+      "accuracy": 0.625
+    },
+    {
+      "bin_range": "[0.4, 0.5)",
+      "count": 65,
+      "accuracy": 0.6154
+    },
+    {
+      "bin_range": "[0.5, 0.6)",
+      "count": 86,
+      "accuracy": 0.814
+    },
+    {
+      "bin_range": "[0.6, 0.7)",
+      "count": 172,
+      "accuracy": 0.9186
+    },
+    {
+      "bin_range": "[0.7, 0.8)",
+      "count": 338,
+      "accuracy": 0.9822
+    },
+    {
+      "bin_range": "[0.8, 0.9)",
+      "count": 1336,
+      "accuracy": 0.9925
+    },
+    {
+      "bin_range": "[0.9, 1.0)",
+      "count": 812,
+      "accuracy": 1.0
+    }
+  ]
+}

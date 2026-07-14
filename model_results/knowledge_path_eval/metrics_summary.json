@@ -1,0 +1,203 @@
+{
+  "n_queries": 26,
+  "overall_pass_rate": 0.7308,
+  "intent_accuracy": 0.8077,
+  "route_accuracy": 0.8462,
+  "scope_correctness": 0.7727,
+  "retrieval_keyword_hit_rate": 1.0,
+  "qa_answer_keyword_hit_rate": 0.7692,
+  "latency_ms": {
+    "classify_ms": {
+      "mean": 16.87,
+      "p50": 15.31,
+      "p95": 18.28,
+      "n": 26
+    },
+    "retrieve_ms": {
+      "mean": 327.69,
+      "p50": 20.25,
+      "p95": 24.05,
+      "n": 26
+    },
+    "rerank_ms": {
+      "mean": 69.82,
+      "p50": 70.68,
+      "p95": 149.49,
+      "n": 26
+    },
+    "qa_ms": {
+      "mean": 92.35,
+      "p50": 116.79,
+      "p95": 217.7,
+      "n": 26
+    },
+    "total_ms": {
+      "mean": 865.68,
+      "p50": 224.77,
+      "p95": 373.58,
+      "n": 26
+    }
+  },
+  "by_category": {
+    "HR": {
+      "n": 10,
+      "pass_rate": 0.7,
+      "intent_accuracy": 0.9,
+      "route_accuracy": 0.9
+    },
+    "IT": {
+      "n": 5,
+      "pass_rate": 0.4,
+      "intent_accuracy": 0.4,
+      "route_accuracy": 0.6
+    },
+    "Finance": {
+      "n": 5,
+      "pass_rate": 0.8,
+      "intent_accuracy": 0.8,
+      "route_accuracy": 0.8
+    },
+    "reject": {
+      "n": 6,
+      "pass_rate": 1.0,
+      "intent_accuracy": 1.0,
+      "route_accuracy": 1.0
+    }
+  },
+  "n_failures": 7,
+  "failures": [
+    {
+      "id": "hr-maternity-01",
+      "query": "What is the maternity leave policy?",
+      "category": "HR",
+      "failures": [
+        "answer keywords missing: ['26 weeks'] | answer='the Maternity Benefit Act'"
+      ],
+      "predicted_intent": "leave_policy",
+      "predicted_route": "policy",
+      "answer": "the Maternity Benefit Act",
+      "citations": [
+        {
+          "document_title": "V2Solutions HR Global Employee Handbook Ver2.0",
+          "source_path": "HR/V2Solutions_HR_Global_Employee_Handbook _Ver2.0_HR_5_2026_05_04.pdf",
+          "chunk_id": "hr-leave-maternity-01",
+          "vector_rank": 1,
+          "vector_score": 0.6771,
+          "rerank_rank": 1,
+          "rerank_score": 3.4546,
+          "excerpt": "Maternity Leave: Eligible female employees are entitled to 26 weeks of maternity leave as per the Maternity Benefit Act. Of these, up to 8 weeks may be taken before the expected delivery date and the remaining weeks after delivery. Employees must submit a medical certificate and "
+        }
+      ]
+    },
+    {
+      "id": "hr-onboarding-01",
+      "query": "What happens on day one of onboarding?",
+      "category": "HR",
+      "failures": [
+        "answer keywords missing: ['orientation'] | answer='employees complete I-9 or local identity verification, receive laptop and access credentials'"
+      ],
+      "predicted_intent": "onboarding",
+      "predicted_route": "policy",
+      "answer": "employees complete I-9 or local identity verification, receive laptop and access credentials",
+      "citations": [
+        {
+          "document_title": "V2Solutions HR Global Employee Handbook Ver2.0",
+          "source_path": "HR/V2Solutions_HR_Global_Employee_Handbook _Ver2.0_HR_5_2026_05_04.pdf",
+          "chunk_id": "hr-onboarding-01",
+          "vector_rank": 1,
+          "vector_score": 0.4353,
+          "rerank_rank": 1,
+          "rerank_score": 6.3802,
+          "excerpt": "New Hire Onboarding: On day one, employees complete I-9 or local identity verification, receive laptop and access credentials, and attend a mandatory orientation covering the code of conduct and information security awareness. The HR buddy program assigns a peer mentor for the fi"
+        }
+      ]
+    },
+    {
+      "id": "hr-hinglish-01",
+      "query": "maternity leave kitne weeks milte hain?",
+      "category": "HR",
+      "failures": [
+        "intent: expected=leave_policy got=leave_application",
+        "route: expected=policy got=reject",
+        "scope: expected=['hr_handbook'] got=[]"
+      ],
+      "predicted_intent": "leave_application",
+      "predicted_route": "reject",
+      "answer": "",
+      "citations": []
+    },
+    {
+      "id": "it-mfa-01",
+      "query": "Is MFA required for VPN according to the information security policy?",
+      "category": "IT",
+      "failures": [
+        "intent: expected=security_policy got=vpn_help",
+        "route: expected=policy got=reject",
+        "scope: expected=['it_isms'] got=[]"
+      ],
+      "predicted_intent": "vpn_help",
+      "predicted_route": "reject",
+      "answer": "",
+      "citations": []
+    },
+    {
+      "id": "it-classification-01",
+      "query": "What are the data classification levels in ISMS?",
+      "category": "IT",
+      "failures": [
+        "intent: expected=security_policy got=project_policy",
+        "route: expected=policy got=fail_closed",
+        "scope: expected=['it_isms'] got=[]"
+      ],
+      "predicted_intent": "project_policy",
+      "predicted_route": "fail_closed",
+      "answer": "This policy topic is not available in the indexed knowledge corpus yet (fail-closed).",
+      "citations": []
+    },
+    {
+      "id": "it-awareness-01",
+      "query": "When must new joiners complete ISMS awareness training?",
+      "category": "IT",
+      "failures": [
+        "intent: expected=security_policy got=onboarding",
+        "scope: expected=['it_isms'] got=['hr_handbook']",
+        "answer keywords missing: ['15 days'] | answer='On day one'"
+      ],
+      "predicted_intent": "onboarding",
+      "predicted_route": "policy",
+      "answer": "On day one",
+      "citations": [
+        {
+          "document_title": "V2Solutions HR Global Employee Handbook Ver2.0",
+          "source_path": "HR/V2Solutions_HR_Global_Employee_Handbook _Ver2.0_HR_5_2026_05_04.pdf",
+          "chunk_id": "hr-onboarding-01",
+          "vector_rank": 1,
+          "vector_score": 0.4878,
+          "rerank_rank": 1,
+          "rerank_score": -3.4734,
+          "excerpt": "New Hire Onboarding: On day one, employees complete I-9 or local identity verification, receive laptop and access credentials, and attend a mandatory orientation covering the code of conduct and information security awareness. The HR buddy program assigns a peer mentor for the fi"
+        }
+      ]
+    },
+    {
+      "id": "fin-gpa-typo-01",
+      "query": "wat is gpa accident cover amount",
+      "category": "Finance",
+      "failures": [
+        "intent: expected=insurance_policy got=payslip",
+        "route: expected=policy got=reject",
+        "scope: expected=['finance_health_all'] got=[]"
+      ],
+      "predicted_intent": "payslip",
+      "predicted_route": "reject",
+      "answer": "",
+      "citations": []
+    }
+  ],
+  "generated_at": "2026-07-13T09:21:19.012604+00:00",
+  "eval_set": "C:\\Users\\amisha.singh\\OneDrive - V2 Tech Ventures Pvt Ltd\\Documents\\chatbotv2\\eval\\knowledge_eval_set.jsonl",
+  "retriever": "local_fixture",
+  "intent_model": "C:\\Users\\amisha.singh\\OneDrive - V2 Tech Ventures Pvt Ltd\\Documents\\chatbotv2\\model_results\\minilm_multitask_results\\minilm_multitask",
+  "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "qa_model": "deepset/minilm-uncased-squad2"
+}

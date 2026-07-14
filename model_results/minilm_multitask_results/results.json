@@ -1,0 +1,16 @@
+{
+  "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+  "domain_accuracy": 0.9899,
+  "domain_macro_f1": 0.9907,
+  "intent_accuracy": 0.9639,
+  "intent_macro_f1": 0.9642,
+  "param_count_M": 22.73,
+  "size_mb": 87.42,
+  "cpu_latency_ms": 19.52,
+  "throughput_samples_sec": 51.22,
+  "train_time_min": 1.39,
+  "num_domains": 6,
+  "num_intents": 48,
+  "train_examples": 11520,
+  "eval_examples": 2880
+}
