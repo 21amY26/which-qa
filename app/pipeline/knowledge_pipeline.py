@@ -190,6 +190,9 @@ class KnowledgePipeline:
             reranked=reranked,
             timings=timings,
         )
+        resp.setdefault("routing", {})["pipeline"] = getattr(
+            self.settings, "pipeline_mode", "default"
+        ) or "default"
         if not include_debug:
             resp.pop("debug", None)
         return resp

@@ -1,17 +1,17 @@
 {
   "embedding_model_id": "sentence-transformers/all-MiniLM-L6-v2",
   "fingerprint": {
-    "Finance\\Health Policies\\Accident policy\\gpa_renewal_policy.txt": 1783934196.0861752,
-    "Finance\\Health Policies\\Aditya Birla Health Insurance (Group Mediclaim)\\group_mediclaim_policy.txt": 1783934206.226934,
-    "Finance\\Health Policies\\Aditya Birla Health Insurance (Group Mediclaim)\\volo_portal_claim_manual.txt": 1783934212.4330664,
-    "Finance\\Health Policies\\Group_Term_Life_Insurance\\gtl_policy.txt": 1783934219.3916035,
-    "HR\\employee_handbook.txt": 1783934146.16732,
-    "IT\\ISMS\\corporate_information_security_policy.txt": 1783934154.365738,
-    "IT\\ISMS\\information_security_classification_standard.txt": 1783934162.2546365,
-    "IT\\ISMS\\information_security_risk_management_standard.txt": 1783934169.0739858,
-    "IT\\ISMS\\isms_awareness_and_communication_plan.txt": 1783934176.2219253,
-    "IT\\ISMS\\isms_documentation_management_standard.txt": 1783934179.866822,
-    "IT\\ISMS\\isms_policy_manual.txt": 1783934187.1283996
+    "Finance\\Health Policies\\Accident policy\\gpa_renewal_policy.txt": 1784104471.809449,
+    "Finance\\Health Policies\\Aditya Birla Health Insurance (Group Mediclaim)\\group_mediclaim_policy.txt": 1784104471.8120806,
+    "Finance\\Health Policies\\Aditya Birla Health Insurance (Group Mediclaim)\\volo_portal_claim_manual.txt": 1784104471.8172176,
+    "Finance\\Health Policies\\Group_Term_Life_Insurance\\gtl_policy.txt": 1784104471.8200476,
+    "HR\\employee_handbook.txt": 1784104471.8250952,
+    "IT\\ISMS\\corporate_information_security_policy.txt": 1784104471.82873,
+    "IT\\ISMS\\information_security_classification_standard.txt": 1784104471.8327262,
+    "IT\\ISMS\\information_security_risk_management_standard.txt": 1784104471.8391967,
+    "IT\\ISMS\\isms_awareness_and_communication_plan.txt": 1784104471.841218,
+    "IT\\ISMS\\isms_documentation_management_standard.txt": 1784104471.847586,
+    "IT\\ISMS\\isms_policy_manual.txt": 1784104471.8508017
   },
   "num_chunks": 60
 }

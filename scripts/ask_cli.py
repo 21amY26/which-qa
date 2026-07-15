@@ -5,7 +5,8 @@ Usage (from repo root):
   python scripts/ask_cli.py
   python scripts/ask_cli.py --pipeline default
   python scripts/ask_cli.py --pipeline length_capped
-  python scripts/ask_cli.py --pipeline length_capped --debug
+  python scripts/ask_cli.py --pipeline multi_span
+  python scripts/ask_cli.py --pipeline multi_span --debug
 
 Type a question and press Enter. Type quit / exit / q to stop.
 """
@@ -51,6 +52,19 @@ def _print_response(resp: dict[str, Any], *, debug: bool = False) -> None:
             f"seq≤{routing.get('max_seq_len')}, "
             f"answer≤{routing.get('max_answer_len')} tok / "
             f"{routing.get('max_answer_chars')} chars"
+            + (
+                f" (this query={routing.get('query_chars')} chars)"
+                if routing.get("query_chars") is not None
+                else ""
+            )
+        )
+    elif pipe == "multi_span":
+        print(
+            f"Multi-span: query soft-cap≤{routing.get('max_query_chars')} chars, "
+            f"seq≤{routing.get('max_seq_len')}, "
+            f"span≤{routing.get('max_answer_len')} tok, "
+            f"answer≤{routing.get('max_answer_chars')} chars, "
+            f"max_spans={routing.get('max_spans')}"
             + (
                 f" (this query={routing.get('query_chars')} chars)"
                 if routing.get("query_chars") is not None
@@ -128,9 +142,13 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Interactive knowledge-path QA CLI")
     parser.add_argument(
         "--pipeline",
-        choices=["default", "length_capped"],
+        choices=["default", "length_capped", "multi_span"],
         default="default",
-        help="Pipeline variant: default (concat QA) or length_capped (max in/out lengths)",
+        help=(
+            "Pipeline variant: default (concat single-span), "
+            "length_capped (hard caps + single best span), "
+            "multi_span (full-capacity input + multi-chunk span aggregation)"
+        ),
     )
     parser.add_argument(
         "--debug",
@@ -148,6 +166,15 @@ def main() -> int:
             f"MAX_SEQ_LEN={s.max_seq_len}, "
             f"MAX_ANSWER_LEN={s.max_answer_len}, "
             f"MAX_ANSWER_CHARS_CAPPED={s.max_answer_chars_capped}"
+        )
+    elif args.pipeline == "multi_span":
+        s = pipeline.settings
+        print(
+            f"Multi-span: MAX_QUERY_CHARS={s.multi_span_max_query_chars} (soft), "
+            f"MAX_SEQ_LEN={s.multi_span_max_seq_len}, "
+            f"MAX_ANSWER_LEN={s.multi_span_max_answer_len}, "
+            f"MAX_ANSWER_CHARS={s.multi_span_max_answer_chars}, "
+            f"MAX_SPANS={s.multi_span_max_spans}"
         )
     print("Ready. Type a question, or quit / exit / q to stop.\n")
 

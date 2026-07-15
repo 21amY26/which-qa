@@ -5,5 +5,11 @@ from app.pipeline.length_capped_pipeline import (
     LengthCappedKnowledgePipeline,
     build_pipeline,
 )
+from app.pipeline.multi_span_pipeline import MultiSpanKnowledgePipeline
 
-__all__ = ["KnowledgePipeline", "LengthCappedKnowledgePipeline", "build_pipeline"]
+__all__ = [
+    "KnowledgePipeline",
+    "LengthCappedKnowledgePipeline",
+    "MultiSpanKnowledgePipeline",
+    "build_pipeline",
+]

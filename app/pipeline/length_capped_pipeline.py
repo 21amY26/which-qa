@@ -114,9 +114,13 @@ def build_pipeline(
     mode: str = "default",
     settings: Settings | None = None,
 ) -> KnowledgePipeline:
-    """Factory: mode is 'default' or 'length_capped'."""
+    """Factory: mode is 'default', 'length_capped', or 'multi_span'."""
+    from app.pipeline.multi_span_pipeline import MultiSpanKnowledgePipeline
+
     settings = settings or get_settings()
     mode = (mode or settings.pipeline_mode or "default").strip().lower()
     if mode in {"length_capped", "capped", "length-capped"}:
         return LengthCappedKnowledgePipeline(settings)
+    if mode in {"multi_span", "multispan", "multi-span"}:
+        return MultiSpanKnowledgePipeline(settings)
     return KnowledgePipeline(settings)

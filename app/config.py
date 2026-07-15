@@ -64,7 +64,16 @@ class Settings(BaseSettings):
     max_seq_len: int = 384
     max_answer_len: int = 64
     max_answer_chars_capped: int = 300
-    pipeline_mode: str = "default"  # "default" | "length_capped"
+    pipeline_mode: str = "default"  # "default" | "length_capped" | "multi_span"
+
+    # Multi-span pipeline: accept large user input (soft truncate only), extract
+    # spans from each reranked chunk, aggregate complementary bits into one answer.
+    multi_span_max_query_chars: int = 2000
+    multi_span_max_seq_len: int = 384
+    multi_span_max_answer_len: int = 128
+    multi_span_max_answer_chars: int = 2000
+    multi_span_max_spans: int = 6
+    multi_span_min_span_score: float = 0.02
 
     # Retrieval backend: "local" (self-contained data/policies/ index, default,
     # runs with no external services) or "postgres" (adapted rag.py-style scoped
@@ -109,6 +118,12 @@ def get_settings() -> Settings:
         max_answer_len=int(os.getenv("MAX_ANSWER_LEN", "64")),
         max_answer_chars_capped=int(os.getenv("MAX_ANSWER_CHARS_CAPPED", "300")),
         pipeline_mode=os.getenv("PIPELINE_MODE", "default").strip().lower(),
+        multi_span_max_query_chars=int(os.getenv("MULTI_SPAN_MAX_QUERY_CHARS", "2000")),
+        multi_span_max_seq_len=int(os.getenv("MULTI_SPAN_MAX_SEQ_LEN", "384")),
+        multi_span_max_answer_len=int(os.getenv("MULTI_SPAN_MAX_ANSWER_LEN", "128")),
+        multi_span_max_answer_chars=int(os.getenv("MULTI_SPAN_MAX_ANSWER_CHARS", "2000")),
+        multi_span_max_spans=int(os.getenv("MULTI_SPAN_MAX_SPANS", "6")),
+        multi_span_min_span_score=float(os.getenv("MULTI_SPAN_MIN_SPAN_SCORE", "0.02")),
     )
     intent_override = os.getenv("INTENT_MODEL_DIR")
     if intent_override:
